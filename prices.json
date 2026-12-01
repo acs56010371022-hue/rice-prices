@@ -20,8 +20,8 @@
       "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC) ดึงข้อมูลจาก สศก.",
       "varieties": {
         "หอมมะลิ 105": {
-          "freshPrice": null,
-          "dryPrice": null,
+          "freshPrice": 13890,
+          "dryPrice": 16560,
           "dryingCost": null,
           "refPrice": 16500
         },
