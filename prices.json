@@ -1,104 +1,404 @@
 {
- "updatedAt": "2026-11-30T17:00:00+07:00",
- "source": "NABC / สศก. (รวบรวมโดยผู้พัฒนา)",
- "marketRef": {
-  "date": "2026-11-27",
-  "avg": 15066.67,
-  "min": 13000,
-  "max": 16500,
-  "source": "สศก. (ผ่าน rakakaset.com)"
- },
- "mills": [
-  {
-   "name": "โรงสีสหพัฒนา สตึก",
-   "province": "บุรีรัมย์",
-   "district": "สตึก",
-   "address": "อ.สตึก จ.บุรีรัมย์",
-   "phone": "",
-   "note": "ราคารับซื้อข้าวเปลือกเจ้าหอมมะลิ 105 (เพิ่มขึ้น 500 บ./ตัน จากช่วงก่อนหน้า)",
-   "asOf": "2026-11-30",
-   "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC) ดึงข้อมูลจาก สศก.",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 16500
-    }
-   }
+  "updatedAt": "2026-11-30T17:00:00+07:00",
+  "source": "NABC / สศก. (รวบรวมโดยผู้พัฒนา)",
+  "marketRef": {
+    "date": "2026-11-27",
+    "avg": 15066.67,
+    "min": 13000,
+    "max": 16500,
+    "source": "สศก. (ผ่าน rakakaset.com)"
   },
-  {
-   "name": "สหกรณ์การเกษตรนางรอง จำกัด (ราคาจากข่าว)",
-   "province": "บุรีรัมย์",
-   "district": "นางรอง",
-   "address": "อ.นางรอง จ.บุรีรัมย์",
-   "phone": "",
-   "note": "สมาชิกที่นำเงินไปชำระหนี้สหกรณ์ได้รับเพิ่ม 500 บ./ตัน",
-   "asOf": "2026-11-11",
-   "source": "สยามรัฐ (ข่าว 11 พ.ย. 2569)",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 13800
+  "mills": [
+    {
+      "name": "โรงสีสหพัฒนา สตึก",
+      "province": "บุรีรัมย์",
+      "district": "สตึก",
+      "address": "อ.สตึก จ.บุรีรัมย์",
+      "phone": "",
+      "note": "ราคารับซื้อข้าวเปลือกเจ้าหอมมะลิ 105 (เพิ่มขึ้น 500 บ./ตัน จากช่วงก่อนหน้า)",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC) ดึงข้อมูลจาก สศก.",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 16500
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "สหกรณ์การเกษตรนางรอง จำกัด (ราคาจากข่าว)",
+      "province": "บุรีรัมย์",
+      "district": "นางรอง",
+      "address": "อ.นางรอง จ.บุรีรัมย์",
+      "phone": "",
+      "note": "สมาชิกที่นำเงินไปชำระหนี้สหกรณ์ได้รับเพิ่ม 500 บ./ตัน",
+      "asOf": "2026-11-11",
+      "source": "สยามรัฐ (ข่าว 11 พ.ย. 2569)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13800
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "โรงสีราษีพาณิชย์ศรีสะเกษ",
+      "province": "ศรีสะเกษ",
+      "district": "ไม่ระบุ",
+      "address": "จ.ศรีสะเกษ",
+      "phone": "",
+      "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 16500
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "โรงสีสหกรณ์การเกษตรสุวรรณภูมิ",
+      "province": "ร้อยเอ็ด",
+      "district": "สุวรรณภูมิ",
+      "address": "อ.สุวรรณภูมิ จ.ร้อยเอ็ด",
+      "phone": "",
+      "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 16500
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "ท่าข้าว ธ.ก.ส. (ขอนแก่น)",
+      "province": "ขอนแก่น",
+      "district": "ไม่ระบุ",
+      "address": "จ.ขอนแก่น",
+      "phone": "",
+      "note": "ลดลง 300 บ./ตัน จากช่วงก่อนหน้า (แหล่งข้อมูลระบุว่าโรงสีชะลอรับซื้อ)",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 15200
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "สหกรณ์การเกษตรอำเภอเมืองลำพูน",
+      "province": "ลำพูน",
+      "district": "เมืองลำพูน",
+      "address": "อ.เมืองลำพูน จ.ลำพูน",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13500
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "สหกรณ์การเกษตรดอกคำใต้",
+      "province": "พะเยา",
+      "district": "ดอกคำใต้",
+      "address": "อ.ดอกคำใต้ จ.พะเยา",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13500
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "สหกรณ์การเกษตรเวียงชัย",
+      "province": "เชียงราย",
+      "district": "เวียงชัย",
+      "address": "อ.เวียงชัย จ.เชียงราย",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13300
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "ตลาดท่าข้าวพรพาณิชย์",
+      "province": "เชียงใหม่",
+      "district": "ไม่ระบุ",
+      "address": "จ.เชียงใหม่",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13300
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "โรงสีไฟไทยเจริญวัฒนา",
+      "province": "อำนาจเจริญ",
+      "district": "ไม่ระบุ",
+      "address": "จ.อำนาจเจริญ",
+      "phone": "",
+      "note": "ลดลง 240 บ./ตัน จากช่วงก่อนหน้า (แหล่งข้อมูลระบุว่าโรงสีชะลอรับซื้อ)",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13160
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "สหกรณ์การเกษตรห้างฉัตร",
+      "province": "ลำปาง",
+      "district": "ห้างฉัตร",
+      "address": "อ.ห้างฉัตร จ.ลำปาง",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13000
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "โรงสีบุญเรือง",
+      "province": "แม่ฮ่องสอน",
+      "district": "ไม่ระบุ",
+      "address": "จ.แม่ฮ่องสอน",
+      "phone": "",
+      "note": "ราคาล่าสุดที่แหล่งข้อมูลรายงาน",
+      "asOf": "2026-11-24",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13000
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
+    },
+    {
+      "name": "โรงสีกิจทวียโสธร",
+      "province": "ยโสธร",
+      "district": "ไม่ระบุ",
+      "address": "จ.ยโสธร",
+      "phone": "",
+      "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
+      "asOf": "2026-11-30",
+      "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
+      "varieties": {
+        "หอมมะลิ 105": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": 13000
+        },
+        "ข้าวเปลือกเหนียว": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        },
+        "ข้าวเจ้าทั่วไป": {
+          "freshPrice": null,
+          "dryPrice": null,
+          "dryingCost": null,
+          "refPrice": null
+        }
+      }
     }
-   }
-  },
-  {
-   "name": "โรงสีราษีพาณิชย์ศรีสะเกษ",
-   "province": "ศรีสะเกษ",
-   "district": "ไม่ระบุ",
-   "address": "จ.ศรีสะเกษ",
-   "phone": "",
-   "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
-   "asOf": "2026-11-30",
-   "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 16500
-    }
-   }
-  },
-  {
-   "name": "โรงสีสหกรณ์การเกษตรสุวรรณภูมิ",
-   "province": "ร้อยเอ็ด",
-   "district": "สุวรรณภูมิ",
-   "address": "อ.สุวรรณภูมิ จ.ร้อยเอ็ด",
-   "phone": "",
-   "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
-   "asOf": "2026-11-30",
-   "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 16500
-    }
-   }
-  },
-  {
-   "name": "ท่าข้าว ธ.ก.ส. (ขอนแก่น)",
-   "province": "ขอนแก่น",
-   "district": "ไม่ระบุ",
-   "address": "จ.ขอนแก่น",
-   "phone": "",
-   "note": "ลดลง 300 บ./ตัน จากช่วงก่อนหน้า (แหล่งข้อมูลระบุว่าโรงสีชะลอรับซื้อ)",
-   "asOf": "2026-11-30",
-   "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 15200
-    }
-   }
-  },
- 
-  {
-   "name": "โรงสีกิจทวียโสธร",
-   "province": "ยโสธร",
-   "district": "ไม่ระบุ",
-   "address": "จ.ยโสธร",
-   "phone": "",
-   "note": "ราคาทรงตัวจากช่วงก่อนหน้า",
-   "asOf": "2026-11-30",
-   "source": "ศูนย์ข้อมูลราคาสินค้าเกษตร (NABC)",
-   "varieties": {
-    "หอมมะลิ 105": {
-     "refPrice": 13000
-    }
-   }
-  }
- ]
+  ],
+  "_คำอธิบาย": "freshPrice=ราคาข้าวสดความชื้น 25%, dryPrice=ราคาข้าวแห้ง 15%, dryingCost=ค่าตาก/อบ (บาท/ตัน), refPrice=ราคาที่ประกาศโดยไม่ระบุความชื้น ใส่ null ถ้าไม่มีข้อมูล ถ้ามี freshPrice และ dryPrice ครบ แอปจะนำไปคำนวณจุดคุ้มทุนได้"
 }
