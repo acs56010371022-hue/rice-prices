@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<meta name="color-scheme" content="light dark">
+<title>🌾 เช็กราคาข้าว คุ้มทุนชาวนา</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f0f4f8;--card:#ffffff;--card-sub:#f8fafc;--primary:#16a34a;--primary-dark:#15803d;
+  --accent:#f59e0b;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--border-sub:#cbd5e1;
+  --success:#10b981;--danger:#ef4444;--info:#0284c7;--highlight:#fef08a;--shadow:0 4px 12px rgba(0,0,0,.08);
+  --badge-bg:#dcfce7;--badge-text:#14532d;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f172a;--card:#1e293b;--card-sub:#172033;--primary:#22c55e;--primary-dark:#16a34a;
+  --accent:#fbbf24;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--border-sub:#475569;
+  --success:#10b981;--danger:#ef4444;--info:#38bdf8;--highlight:#854d0e;--shadow:0 4px 12px rgba(0,0,0,.3);
+  --badge-bg:#064e3b70;--badge-text:#86efac;
+}
+html{background:var(--bg);color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body{
+  font-family:'Sarabun','Segoe UI',system-ui,sans-serif;
+  background-color:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:calc(35px + env(safe-area-inset-bottom));
+  transition:background-color .25s,color .25s;
+}
+body.modal-open{overflow:hidden}
+
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0002}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.ht-title{flex:1;min-width:0}
+h1{font-size:1.18rem;font-weight:800;letter-spacing:-.2px;line-height:1.25}
+.sub{font-size:.74rem;opacity:.9;margin-top:2px}
+.theme-toggle{background:#ffffff30;border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none;display:grid;place-items:center;touch-action:manipulation}
+.theme-toggle:hover{background:#ffffff45}
+.theme-toggle:active{transform:scale(.94)}
+
+.tabs{display:flex;gap:4px;background:#ffffff25;padding:4px;border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:76px;padding:8px 6px;background:transparent;border:0;color:#ffffffc9;font-size:.78rem;font-weight:700;border-radius:8px;white-space:nowrap;cursor:pointer;transition:all .15s;touch-action:manipulation}
+.tab.active{background:#fff;color:#15803d;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+.container{padding:14px 12px;max-width:760px;margin:auto}
+.panel{display:none;animation:fade .2s}.panel.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background-color:var(--card);color:var(--text);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.card-title{font-weight:800;color:var(--primary);margin-bottom:12px;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:11px}.field.full{grid-column:1/-1}
+label{display:block;font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:5px}
+input,select{color-scheme:inherit;width:100%;padding:10px 11px;background-color:var(--bg);border:1.5px solid var(--border);border-radius:9px;color:var(--text);font:inherit;font-size:.92rem;transition:border-color .15s}
+input:focus,select:focus{outline:0;border-color:var(--primary)}
+.hint{font-size:.72rem;color:var(--muted);margin-top:4px;line-height:1.45}
+
+.btn{width:100%;padding:11px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font:inherit;font-weight:800;margin-top:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s,transform .1s;touch-action:manipulation;user-select:none}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.btn.secondary:hover{border-color:var(--primary)}
+.btn.outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn.small{padding:7px 12px;font-size:.78rem;margin:0;width:auto;border-radius:8px}
+.btn.danger{background:#dc2626;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+
+.result{margin-top:13px;padding:14px;border-radius:12px;background:#dcfce7;color:#14532d;border-left:4px solid var(--success)}
+[data-theme="dark"] .result{background:#064e3b55;color:var(--text)}
+.big{font-size:1.6rem;font-weight:900;color:#059669;margin:4px 0 8px}
+[data-theme="dark"] .big{color:#34d399}
+.result p{font-size:.83rem;line-height:1.7;overflow-wrap:anywhere}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--border);padding:6px 0;font-size:.83rem}
+.kv span:last-child{text-align:right;font-weight:700}
+
+/* Location banner & dashboard styling */
+.loc-hero{
+  background:linear-gradient(135deg, rgba(22,163,74,.12), rgba(34,197,94,.04));
+  border:1.5px solid rgba(22,163,74,.3);border-radius:14px;padding:13px 14px;margin-bottom:14px;
+}
+.loc-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.loc-title{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.98rem;color:var(--primary)}
+.loc-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.loc-chips::-webkit-scrollbar{display:none}
+.chip{
+  padding:6px 12px;border-radius:20px;font-size:.76rem;font-weight:700;
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  cursor:pointer;white-space:nowrap;transition:all .15s;touch-action:manipulation;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:13px}
+.stat-box{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.stat-label{font-size:.72rem;color:var(--muted);font-weight:700}
+.stat-val{font-size:1.25rem;font-weight:900;color:var(--primary);margin:2px 0 1px}
+.stat-sub{font-size:.69rem;color:var(--muted)}
+
+/* Mill Card list */
+.mill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:11px;box-shadow:var(--shadow);transition:border-color .15s,transform .1s;
+}
+.mill-card:hover{border-color:var(--primary)}
+.mill-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.mill-name{font-size:.96rem;font-weight:800;color:var(--text);line-height:1.35}
+.badge{
+  font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:12px;
+  background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;flex:none;
+}
+.badge.blue{background:#e0f2fe;color:#0369a1}
+[data-theme="dark"] .badge.blue{background:#0369a140;color:#7dd3fc}
+.badge.gold{background:#fef3c7;color:#92400e}
+[data-theme="dark"] .badge.gold{background:#92400e40;color:#fcd34d}
+
+.mill-loc{font-size:.76rem;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-sub);padding:9px 10px;border-radius:10px;margin-bottom:10px;border:1px solid var(--border)}
+.price-col{text-align:center}
+.price-title{font-size:.7rem;color:var(--muted);font-weight:700;display:block}
+.price-num{font-size:1.15rem;font-weight:900;color:var(--primary)}
+.price-unit{font-size:.68rem;color:var(--muted)}
+
+.mill-details{font-size:.75rem;color:var(--muted);line-height:1.55;margin-bottom:10px;display:flex;flex-direction:column;gap:3px}
+.mill-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.mill-actions .btn{margin-top:0;flex:1;min-width:130px}
+
+/* Direct preset notification banner in calc tab */
+.source-banner{
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;
+  padding:8px 12px;border-radius:9px;font-size:.76rem;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+[data-theme="dark"] .source-banner{background:#1e3a5f;border-color:#2563eb;color:#93c5fd}
+
+.notice-box{
+  font-size:.73rem;color:var(--muted);padding:10px;border-radius:10px;
+  background:var(--card-sub);border:1px solid var(--border);margin-top:10px;line-height:1.55;
+}
+
+/* History */
+.history{background-color:var(--card);color:var(--text);padding:12px;border:1px solid var(--border);border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
+.history strong{color:var(--primary)}.small{font-size:.75rem;color:var(--muted);line-height:1.5}
+.history.hist{display:block;padding:13px}
+.h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.h-var{font-size:1rem}
+.h-del{width:auto!important;margin:0!important;padding:6px 12px!important;font-size:.8rem}
+.h-big{margin:10px 0 6px;padding:10px 12px;border-radius:10px;background:#dcfce7;color:#14532d}
+[data-theme="dark"] .h-big{background:#064e3b55;color:var(--text)}
+.h-big .small{display:block;color:inherit;opacity:.85}
+.h-big b{display:block;font-size:1.45rem;font-weight:900;color:#059669}
+[data-theme="dark"] .h-big b{color:#34d399}
+.h-count{font-size:.8rem;color:var(--muted);margin-bottom:8px;line-height:1.55}
+
+/* Drawers & Privacy */
+.scrim{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:35}
+.scrim.open{opacity:1;pointer-events:auto}
+.dw{position:fixed;top:0;bottom:0;width:min(310px,86vw);background:var(--card);color:var(--text);z-index:40;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:0 0 28px #0006}
+.dw.left{left:0;transform:translateX(-105%)}
+.dw.right{right:0;width:min(420px,92vw);transform:translateX(105%)}
+.dw.open{transform:none;visibility:visible}
+.dw-head{display:flex;align-items:center;gap:10px;padding:18px 15px;padding-top:calc(18px + env(safe-area-inset-top));background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;position:sticky;top:0;z-index:2}
+.dw-head .t{flex:1;min-width:0}.dw-head b{display:block;font-size:1.05rem}.dw-head small{display:block;font-size:.72rem;opacity:.88}
+.dw-head button{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff30;color:#fff;font-size:1.05rem;cursor:pointer;flex:none}
+.nav-item{display:block;width:calc(100% - 16px);margin:3px 8px;padding:12px 12px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.nav-item.on{background:var(--bg);color:var(--primary);font-weight:800}
+.nav-sep{height:1px;background:var(--border);margin:8px 16px}
+.nav-foot{margin-top:auto;padding:14px 18px;font-size:.72rem;color:var(--muted);line-height:1.5}
+.g-body{padding:14px 15px 30px}
+.g-lead{font-size:.83rem;color:var(--muted);margin-bottom:12px;line-height:1.6}
+details{background:var(--bg);border:1px solid var(--border);border-radius:11px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:12px 13px;font-weight:800;font-size:.88rem;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:1.2rem;color:var(--primary)}
+details[open] summary::after{content:"\2013"}
+.stp{width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800;flex:none}
+details .in{padding:0 13px 13px;font-size:.84rem;line-height:1.7}
+details .in p{margin:6px 0}details .in ul{margin:6px 0;padding-left:19px}
+.ex{background:#dcfce7;color:#14532d;border-radius:9px;padding:10px 12px;font-size:.8rem;margin:8px 0;line-height:1.65}
+[data-theme="dark"] .ex{background:#064e3b55;color:var(--text)}
+
+.pv{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
+.pv-bar{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+.pv-bar strong{flex:1;font-size:1rem}
+.pv-bar button{border:0;border-radius:9px;padding:7px 12px;min-height:38px;background:#ffffff30;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pv-bar button.on{background:#fff;color:#15803d}
+.pv-body{width:min(100% - 32px,760px);margin:auto;padding:18px 0 40px}
+.pv-body h2{font-size:1.25rem;margin-bottom:4px}
+.pv-body h3{font-size:1rem;color:var(--primary);margin:20px 0 6px}
+.pv-body p,.pv-body li{font-size:.9rem;line-height:1.75;margin:6px 0}
+.pv-body ul{padding-left:20px;margin:6px 0}
+.link-btn{background:none;border:0;color:var(--primary);text-decoration:underline;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;padding:4px}
+
+/* WebView-safe Confirm Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:min(100%,380px);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.3);animation:fade .15s}
+.modal-title{font-size:1rem;font-weight:800;margin-bottom:8px;color:var(--text)}
+.modal-msg{font-size:.86rem;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.modal-actions .btn{margin-top:0;width:auto;min-width:90px;padding:9px 14px;font-size:.84rem}
+
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 18px;border-radius:20px;z-index:50;opacity:0;pointer-events:none;transition:.2s;font-size:.84rem;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+
+@media(max-width:440px){
+  .grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .tab{min-width:64px;font-size:.74rem;padding:7px 4px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  h1{font-size:1.08rem}
+}
+@media print{.dw,.scrim,.pv,.modal-backdrop{display:none!important}}
+</style>
+<body>
+<header>
+ <div class="header-top">
+  <button class="theme-toggle" id="menuBtn" type="button" onclick="openDrawer('navDrawer')" aria-label="เมนู">☰</button>
+  <div class="ht-title">
+   <h1>🌾 เช็กราคาข้าว คุ้มทุนชาวนา</h1>
+   <div class="sub">ราคาโรงสีทุกจังหวัด &amp; คำนวณจุดคุ้มทุน</div>
+  </div>
+  <button class="theme-toggle" id="helpBtn" type="button" onclick="openDrawer('guidePanel')" aria-label="วิธีใช้งาน" style="font-weight:800">?</button>
+  <button class="theme-toggle" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="เปลี่ยนธีม">🌙</button>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button class="tab active" type="button" data-tab="mills" onclick="showTab('mills')" role="tab" aria-selected="true">📍 ราคาโรงสี</button>
+  <button class="tab" type="button" data-tab="calc" onclick="showTab('calc')" role="tab" aria-selected="false">🧮 คำนวณ</button>
+  <button class="tab" type="button" data-tab="compare" onclick="showTab('compare')" role="tab" aria-selected="false">⚖️ เปรียบเทียบ</button>
+  <button class="tab" type="button" data-tab="farm" onclick="showTab('farm')" role="tab" aria-selected="false">📊 ต่อไร่</button>
+  <button class="tab" type="button" data-tab="history" onclick="showTab('history')" role="tab" aria-selected="false">📜 ประวัติ</button>
+ </nav>
+</header>
+
+<main class="container">
+
+<!-- PANEL 1: MILLS DASHBOARD & AREA PICKER -->
+<section class="panel active" id="panel-mills">
+ <div class="loc-hero">
+  <div class="loc-header">
+   <div class="loc-title"><span>📍</span> <span id="currentLocName">อ.พุทไธสง จ.บุรีรัมย์</span></div>
+  </div>
+  <div class="grid" style="margin-bottom:6px;grid-template-columns:1fr 1fr">
+   <div class="field" style="margin-bottom:6px">
+    <label for="provinceSel">จังหวัด</label>
+    <select id="provinceSel" onchange="onProvinceChange()"></select>
+   </div>
+   <div class="field" style="margin-bottom:6px">
+    <label for="districtSel">อำเภอ</label>
+    <select id="districtSel" onchange="onDistrictChange()"></select>
+   </div>
+  </div>
+  <div class="small" style="margin-bottom:4px;color:var(--muted)">อำเภอที่มีข้อมูลโรงสี (กดเพื่อเลือกเร็ว):</div>
+  <div class="loc-chips" id="locQuickChips"></div>
+ </div>
+
+ <div class="stats-grid">
+  <div class="stat-box">
+   <div class="stat-label">ข้าวสดสูงสุด (บาท/ตัน)</div>
+   <div class="stat-val" id="statMaxFresh">-</div>
+   <div class="stat-sub" id="statMaxFreshMill">-</div>
+  </div>
+  <div class="stat-box">
+   <div class="stat-label">ข้าวแห้ง 15% สูงสุด (บาท/ตัน)</div>
+   <div class="stat-val" id="statMaxDry" style="color:var(--accent)">-</div>
+   <div class="stat-sub" id="statMaxDryMill">-</div>
+  </div>
+  <div class="stat-box">
+   <div class="stat-label">ราคาข้าวสดเฉลี่ย</div>
+   <div class="stat-val" id="statAvgFresh">-</div>
+   <div class="stat-sub">ความชื้น 25% มาตรฐาน</div>
+  </div>
+  <div class="stat-box">
+   <div class="stat-label">โรงสีในพื้นที่ที่เลือก</div>
+   <div class="stat-val" id="statCount">-</div>
+   <div class="stat-sub">ตามตัวกรองด้านล่าง</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">
+   <span>🏢 รายชื่อโรงสีและราคารับซื้อ</span>
+   <span class="badge" id="areaBadge">-</span>
+  </div>
+
+  <div class="grid" style="margin-bottom:10px">
+   <div class="field">
+    <label for="filterVariety">ชนิดพันธุ์ข้าว</label>
+    <select id="filterVariety" onchange="renderMillsDashboard()">
+     <option value="หอมมะลิ 105" selected>ข้าวเปลือกเจ้าหอมมะลิ 105</option>
+     <option value="ข้าวเปลือกเหนียว">ข้าวเปลือกเหนียว กข.6</option>
+     <option value="ข้าวเจ้าทั่วไป">ข้าวเปลือกเจ้าทั่วไป / กข.</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="sortMode">เรียงลำดับตาม</label>
+    <select id="sortMode" onchange="renderMillsDashboard()">
+     <option value="freshDesc">ราคาข้าวสด: สูงสุดไปต่ำสุด</option>
+     <option value="dryDesc">ราคาข้าวแห้ง: สูงสุดไปต่ำสุด</option>
+     <option value="distAsc">ระยะทาง: ใกล้ที่สุดก่อน</option>
+    </select>
+   </div>
+   <div class="field full">
+    <label for="searchMill">ค้นหาในพื้นที่ที่เลือก (ชื่อโรงสี / ตำบล / อำเภอ)</label>
+    <input type="search" id="searchMill" oninput="renderMillsDashboard()" placeholder="พิมพ์ชื่อโรงสี หรือชื่ออำเภอ..." autocomplete="off">
+   </div>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+   <div id="feedStatus" class="small" style="flex:1;font-weight:700"></div>
+   <button class="btn secondary small" type="button" onclick="refreshFeed(true)" style="width:auto;margin:0">🔄 รีเฟรช</button>
+  </div>
+  <div id="dataDate" class="notice-box" style="margin:0 0 10px"></div>
+  <div id="searchHint" class="small" style="margin-bottom:8px;color:var(--muted)"></div>
+  <div id="millsListContainer"></div>
+
+  <details class="card-sub" id="addMillBox" style="margin-top:12px;border:1.5px dashed var(--border);border-radius:12px;padding:10px 12px">
+   <summary style="cursor:pointer;font-weight:800;color:var(--primary)">➕ เพิ่มโรงสีของฉัน (กรอกราคาเอง)</summary>
+   <div class="small" style="margin:8px 0;color:var(--muted)">ใช้เมื่อจังหวัดของคุณยังไม่มีข้อมูล ข้อมูลที่กรอกเก็บในเครื่องนี้เท่านั้น</div>
+   <div class="grid">
+    <div class="field full"><label for="myName">ชื่อโรงสี / ท่าข้าว</label><input id="myName" type="text" maxlength="80" autocomplete="off"></div>
+    <div class="field"><label for="myProv">จังหวัด</label><select id="myProv"></select></div>
+    <div class="field"><label for="myDist">อำเภอ / ตำบล</label><input id="myDist" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><label for="myPhone">เบอร์โทร (ไม่บังคับ)</label><input id="myPhone" type="tel" maxlength="20"></div>
+    <div class="field"><label for="myNote">หมายเหตุ (ไม่บังคับ)</label><input id="myNote" type="text" maxlength="120"></div>
+   </div>
+   <div class="small" style="margin:2px 0 6px"><b>ราคา (บาท/ตัน)</b> กรอกอย่างน้อย 1 พันธุ์ โดยต้องมีทั้งราคาสดและราคาแห้ง</div>
+   <div id="myVarRows"></div>
+   <button class="btn" type="button" onclick="addMyMill()">💾 บันทึกโรงสี</button>
+  </details>
+
+  <div class="notice-box">
+   ⚠️ <b>ข้อมูลอ้างอิงในแอป ไม่ใช่ราคาสด:</b> ราคาในแอปไม่ได้อัปเดตอัตโนมัติ แสดงตามวันที่และแหล่งที่มาของแต่ละรายการ รายการที่ไม่มีวันที่เป็นข้อมูลตัวอย่าง จังหวัดอื่นกรอกราคาเองได้ที่ปุ่ม "เพิ่มโรงสีของฉัน" ก่อนนำข้าวไปขายควรโทรสอบถามราคาล่าสุดและเกณฑ์ความชื้นกับโรงสีโดยตรง
+  </div>
+ </div>
+</section>
+
+<!-- PANEL 2: CALCULATOR -->
+<section class="panel" id="panel-calc">
+ <div class="card">
+  <div class="card-title">💰 คำนวณราคาข้าวแห้งขั้นต่ำ</div>
+
+  <div id="appliedMillBanner" class="source-banner hidden">
+   <div>
+    <span>📌 อ้างอิงราคาจาก: </span><b id="appliedMillName">-</b>
+    <div style="font-size:.7rem;opacity:.9" id="appliedMillPriceInfo"></div>
+   </div>
+   <button class="btn secondary small" id="btnClearApplied" type="button" onclick="clearAppliedMill()" style="width:auto;padding:3px 8px;font-size:.72rem">ล้าง</button>
+  </div>
+
+  <div class="grid">
+   <div class="field full"><label for="variety">พันธุ์ข้าว</label><select id="variety"><option>หอมมะลิ 105</option><option>ปทุมธานี 1</option><option>ข้าวเจ้าทั่วไป</option><option>ข้าวเปลือกเหนียว</option><option>อื่นๆ</option></select></div>
+   <div class="field"><label for="priceFresh">ราคาข้าวสด (บาท/ตัน)</label><input id="priceFresh" type="number" min="0" step="50" value="13000"></div>
+   <div class="field"><label for="moistureFresh">ความชื้นข้าวสด (%)</label><input id="moistureFresh" type="number" min="0" max="99" step=".5" value="25"></div>
+   <div class="field"><label for="moistureStd">ความชื้นมาตรฐาน (%)</label><input id="moistureStd" type="number" min="0" max="99" step=".5" value="15"></div>
+   <div class="field"><label for="lossPercent">สูญเสียเพิ่มเติม (%)</label><input id="lossPercent" type="number" min="0" max="99" step=".1" value="1"></div>
+   <div class="field"><label for="costDry">ค่าตาก/อบ (บาท/ตัน)</label><input id="costDry" type="number" min="0" step="50" value="400"></div>
+   <div class="field full"><label for="costBasis">คิดค่าตากต่อ</label><select id="costBasis"><option value="fresh">ข้าวสด 1 ตัน</option><option value="dry">ข้าวแห้ง 1 ตัน</option></select></div>
+  </div>
+  <div class="hint">สูตรคำนวณแยกการลดน้ำหนักจากความชื้นและการสูญเสียเพิ่มเติม โดยกำหนดหน่วยค่าตากได้ 2 รูปแบบ</div>
+  <button class="btn" id="btnCalc" type="button" onclick="doCalculate(false)">🧮 คำนวณราคาขั้นต่ำ</button>
+  <div class="row">
+   <button class="btn secondary" id="btnSave" type="button" onclick="saveHistory()">💾 บันทึกผล</button>
+   <button class="btn secondary" id="btnShare" type="button" onclick="shareResult()">📤 แชร์ผล</button>
+  </div>
+  <div id="calcResult" class="result" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- PANEL 3: COMPARE -->
+<section class="panel" id="panel-compare">
+ <div class="card">
+  <div class="card-title">⚖️ เปรียบเทียบขายสดกับขายแห้ง</div>
+  <div class="grid">
+   <div class="field"><label for="cmpFresh">ราคาขายสด (บาท/ตัน)</label><input id="cmpFresh" type="number" min="0" value="13000"></div>
+   <div class="field"><label for="cmpDry">ราคาตลาดข้าวแห้ง (บาท/ตัน)</label><input id="cmpDry" type="number" min="0" value="16000"></div>
+   <div class="field"><label for="cmpMoisture">ความชื้นข้าวสด (%)</label><input id="cmpMoisture" type="number" min="0" max="99" step=".5" value="25"></div>
+   <div class="field"><label for="cmpStd">ความชื้นมาตรฐาน (%)</label><input id="cmpStd" type="number" min="0" max="99" step=".5" value="15"></div>
+   <div class="field"><label for="cmpLoss">สูญเสียเพิ่มเติม (%)</label><input id="cmpLoss" type="number" min="0" max="99" step=".1" value="1"></div>
+   <div class="field"><label for="cmpCost">ค่าตาก/อบ (บาท/ตัน)</label><input id="cmpCost" type="number" min="0" value="400"></div>
+   <div class="field full"><label for="cmpBasis">คิดค่าตากต่อ</label><select id="cmpBasis"><option value="fresh">ข้าวสด 1 ตัน</option><option value="dry">ข้าวแห้ง 1 ตัน</option></select></div>
+  </div>
+  <button class="btn" id="btnCompare" type="button" onclick="doCompare(false)">⚖️ เปรียบเทียบ</button>
+  <div id="compareResult"></div>
+ </div>
+</section>
+
+<!-- PANEL 4: FARM -->
+<section class="panel" id="panel-farm">
+ <div class="card">
+  <div class="card-title">📊 คำนวณรายได้และกำไรต่อไร่</div>
+  <div class="grid">
+   <div class="field"><label for="area">พื้นที่ (ไร่)</label><input id="area" type="number" min=".01" step=".5" value="10"></div>
+   <div class="field"><label for="yieldRai">ผลผลิต (กก./ไร่)</label><input id="yieldRai" type="number" min="0" step="10" value="450"></div>
+   <div class="field"><label for="sellKg">ราคาขาย (บาท/กก.)</label><input id="sellKg" type="number" min="0" step=".1" value="13.0"></div>
+   <div class="field"><label for="costRai">ต้นทุน (บาท/ไร่)</label><input id="costRai" type="number" min="0" step="100" value="4500"></div>
+  </div>
+  <button class="btn" id="btnFarm" type="button" onclick="doFarm(false)">📊 คำนวณกำไร</button>
+  <div id="farmResult" class="result"></div>
+ </div>
+</section>
+
+<!-- PANEL 5: HISTORY -->
+<section class="panel" id="panel-history">
+ <div class="card">
+  <div class="card-title">📜 ประวัติการคำนวณจุดคุ้มทุน</div>
+  <div id="historyList"></div>
+  <div class="row">
+   <button class="btn secondary" id="btnExport" type="button" onclick="exportCSV()">⬇️ ส่งออก CSV</button>
+   <button class="btn danger" id="btnClear" type="button" onclick="clearHistory()">ล้างประวัติ</button>
+  </div>
+  <div class="small" style="margin-top:10px">จัดเก็บในอุปกรณ์นี้ สูงสุด 500 รายการ แนะนำส่งออกข้อมูลสำรองเป็นระยะ</div>
+ </div>
+</section>
+
+<div class="small" style="text-align:center;padding:5px 0 18px">
+ เช็กราคาข้าว คุ้มทุนชาวนา • ข้อมูลและสูตรคำนวณเพื่อประกอบการตัดสินใจ เกษตรกรควรสอบถามเงื่อนไขเกรดและคุณภาพหน้าลานก่อนส่งมอบ<br>
+ <button class="link-btn" id="footPrivacy" type="button" onclick="openPrivacy()">นโยบายความเป็นส่วนตัว / Privacy Policy</button>
+</div>
+</main>
+
+<div class="scrim" id="scrim" onclick="closeDrawers()"></div>
+
+<!-- NAVIGATION DRAWER -->
+<aside class="dw left" id="navDrawer" aria-hidden="true">
+ <div class="dw-head">
+  <div class="t">
+   <b>🌾 เช็กราคาข้าว คุ้มทุนชาวนา</b>
+   <small>ราคาโรงสี &amp; จุดคุ้มทุน</small>
+  </div>
+  <button type="button" onclick="closeDrawers()" aria-label="ปิด">✕</button>
+ </div>
+ <div style="padding-top:8px">
+  <button class="nav-item on" type="button" data-nav="mills" onclick="navToTab('mills')">📍 ราคาโรงสีในพื้นที่</button>
+  <button class="nav-item" type="button" data-nav="calc" onclick="navToTab('calc')">🧮 คำนวณราคาขั้นต่ำ</button>
+  <button class="nav-item" type="button" data-nav="compare" onclick="navToTab('compare')">⚖️ เปรียบเทียบขายสด/แห้ง</button>
+  <button class="nav-item" type="button" data-nav="farm" onclick="navToTab('farm')">📊 กำไรต่อไร่</button>
+  <button class="nav-item" type="button" data-nav="history" onclick="navToTab('history')">📜 ประวัติ</button>
+  <div class="nav-sep"></div>
+  <button class="nav-item" type="button" id="navGuide" onclick="openDrawer('guidePanel')">📖 วิธีใช้งาน</button>
+  <button class="nav-item" type="button" id="navPrivacy" onclick="closeDrawers();openPrivacy()">🔒 นโยบายความเป็นส่วนตัว</button>
+ </div>
+ <div class="nav-foot">คำนวณบนเครื่องของคุณ ออฟไลน์ได้ (ราคาออนไลน์เมื่อมีสัญญาณ)</div>
+</aside>
+
+<!-- GUIDE DRAWER -->
+<aside class="dw right" id="guidePanel" aria-hidden="true">
+ <div class="dw-head">
+  <div class="t">
+   <b>📖 วิธีใช้งานแอปพลิเคชัน</b>
+   <small>คู่มือฉบับย่อสำหรับเกษตรกร</small>
+  </div>
+  <button type="button" id="guideClose" onclick="closeDrawers()" aria-label="ปิด">✕</button>
+ </div>
+ <div class="g-body">
+  <p class="g-lead">แอปพลิเคชันช่วยตรวจสอบราคารับซื้อข้าวเปลือกสดและข้าวแห้งของโรงสีในพื้นที่ทั่วประเทศ (77 จังหวัด) พร้อมบันทึกโรงสีของตัวเองและคำนวณเปรียบเทียบจุดคุ้มทุน</p>
+
+  <details open><summary><span class="stp">1</span>📍 ดูราคาโรงสีในพื้นที่ของคุณ</summary><div class="in">
+   <p>เลือก <b>จังหวัด</b> แล้วเลือก <b>อำเภอ</b> (หรือกดชิปอำเภอที่มีข้อมูล) แอปจะแสดงเฉพาะโรงสีในพื้นที่นั้น และจำพื้นที่ที่เลือกไว้ให้ในครั้งต่อไป</p>
+   <p><b>ค้นหา:</b> พิมพ์ชื่อโรงสี/ตำบล/อำเภอ ระบบค้นหา <b>ในพื้นที่ที่เลือกอยู่</b> หากไม่พบ จะมีปุ่มให้ค้นหาในทุกพื้นที่</p>
+   <p><b>จังหวัดอื่น ๆ:</b> เลือกได้ครบทั้ง 77 จังหวัด หากยังไม่มีข้อมูลโรงสี กด <b>"➕ เพิ่มโรงสีของฉัน"</b> แล้วกรอกชื่อและราคาที่ได้จากโรงสีเอง ข้อมูลเก็บในเครื่องคุณเท่านั้น</p>
+   <p><b>หมายเหตุ:</b> ราคาที่มากับแอปเป็นข้อมูลอ้างอิง ไม่ใช่ราคาสด โปรดโทรยืนยันกับโรงสีก่อนขาย เมื่อพบโรงสีที่สนใจกด <b>"⚡ ใช้ราคานี้คำนวณจุดคุ้มทุน"</b> เพื่อนำราคาไปใส่แท็บคำนวณอัตโนมัติ</p>
+  </div></details>
+
+  <details><summary><span class="stp">2</span>🧮 คำนวณราคาข้าวแห้งขั้นต่ำ</summary><div class="in">
+   <p>ตอบคำถามว่า "ถ้าจะนำข้าวไปตากหรืออบก่อนขาย จะต้องขายได้ไม่ต่ำกว่ากี่บาทต่อตัน จึงจะคุ้มค่าเทียบเท่าการขายสด ณ วันนี้"</p>
+   <div class="ex"><b>ตัวอย่าง:</b> ขายสด 13,000 บาท/ตัน ชื้น 25% ตากเหลือชื้น 15% สูญเสีย 1% ค่าตาก 400 บาท → ต้องขายแห้งให้ได้ไม่ต่ำกว่า <b>~15,340 บาท/ตัน</b> จึงจะคุ้ม</div>
+  </div></details>
+
+  <details><summary><span class="stp">3</span>⚖️ เปรียบเทียบขายสดกับขายแห้ง</summary><div class="in">
+   <p>ใส่ราคาขายสดและราคาขายแห้งที่คาดว่าจะขายได้จริง ระบบจะสรุปให้เห็นชัดเจนว่าทางเลือกใดให้กำไรสุทธิมากกว่ากี่บาทต่อตันข้าวสด</p>
+  </div></details>
+
+  <details><summary><span class="stp">4</span>📊 กำไรต่อไร่</summary><div class="in">
+   <p>ประเมินผลผลิตรวม ต้นทุน กำไรต่อไร่ และราคาคุ้มทุนต่อกิโลกรัม</p>
+  </div></details>
+ </div>
+</aside>
+
+<!-- PRIVACY POLICY MODAL -->
+<div class="pv" id="privacyView" role="dialog" aria-modal="true" hidden>
+ <div class="pv-bar">
+  <strong id="pvTitle">นโยบายความเป็นส่วนตัว</strong>
+  <button type="button" id="pvTH" class="on" onclick="setPrivacyLang('th')">TH</button>
+  <button type="button" id="pvEN" onclick="setPrivacyLang('en')">EN</button>
+  <button type="button" id="pvClose" onclick="closePrivacy()" aria-label="Close">✕</button>
+ </div>
+ <div class="pv-body" id="pvBody"></div>
+</div>
+
+<!-- WEBVIEW-SAFE CONFIRM MODAL -->
+<div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+ <div class="modal-box">
+  <div class="modal-title" id="confirmTitle">ยืนยันการทำรายการ</div>
+  <div class="modal-msg" id="confirmMsg"></div>
+  <div class="modal-actions">
+   <button class="btn secondary" type="button" id="confirmCancel">ยกเลิก</button>
+   <button class="btn danger" type="button" id="confirmOk">ยืนยัน</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+function $(id){return document.getElementById(id)}
+var STORAGE_HISTORY='riceV41History', STORAGE_THEME='riceV41Theme', STORAGE_AREA='riceV41Area';
+var lastCalculation=null;
+var DEFAULT_AREA={province:'บุรีรัมย์',district:'พุทไธสง'};
+var area={province:DEFAULT_AREA.province,district:DEFAULT_AREA.district}; /* district 'all' = ทั้งจังหวัด; province 'all' = ทุกจังหวัด */
+var currentTab='mills';
+
+function num(id){var el=$(id);if(!el)return NaN;var raw=String(el.value).trim();return raw===''?NaN:Number(raw)}
+function fmt(value,digits){if(digits===undefined)digits=2;var n=Number(value);if(!Number.isFinite(n))return '-';return n.toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:digits})}
+function toast(message){var el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');if(toast.timer)clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show')},2400)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function validateNumber(value,label,opts){
+  opts=opts||{};
+  var min=opts.min!==undefined?opts.min:0, max=opts.max!==undefined?opts.max:Infinity, allowZero=opts.allowZero!==undefined?opts.allowZero:true;
+  if(!Number.isFinite(value))throw new Error('กรุณากรอก'+label+'ให้ถูกต้อง');
+  if(value<min||value>max||(!allowZero&&value===0)){
+    var msg=!allowZero&&value<=min?'ต้องมากกว่า '+min:(max===Infinity?'ต้องไม่น้อยกว่า '+min:'ต้องอยู่ระหว่าง '+min+' ถึง '+max);
+    throw new Error(label+msg);
+  }
+  return value;
+}
+
+/* ---------- WebView-safe confirm modal ---------- */
+var confirmCallback=null;
+function askConfirm(title,message,okLabel,isDanger,onOk){
+  $('confirmTitle').textContent=title||'ยืนยันการทำรายการ';
+  $('confirmMsg').textContent=message||'';
+  var okBtn=$('confirmOk');
+  okBtn.textContent=okLabel||'ยืนยัน';
+  okBtn.className='btn '+(isDanger?'danger':'');
+  confirmCallback=onOk;
+  $('confirmModal').classList.remove('hidden');
+  syncBodyScroll();
+  try{okBtn.focus()}catch(e){}
+}
+function closeConfirm(){
+  $('confirmModal').classList.add('hidden');
+  confirmCallback=null;
+  syncBodyScroll();
+}
+$('confirmCancel').addEventListener('click',closeConfirm);
+$('confirmModal').addEventListener('click',function(e){if(e.target===$('confirmModal'))closeConfirm()});
+$('confirmOk').addEventListener('click',function(){
+  var fn=confirmCallback;
+  closeConfirm();
+  if(typeof fn==='function')fn();
+});
+
+function syncBodyScroll(){
+  var hasDrawer=DRAWERS.some(function(d){return $(d).classList.contains('open')});
+  var hasPrivacy=!$('privacyView').hidden;
+  var hasConfirm=!$('confirmModal').classList.contains('hidden');
+  document.body.classList.toggle('modal-open',hasDrawer||hasPrivacy||hasConfirm);
+}
+
+/* ============================================================
+   DATA: RICE MILLS (ข้อมูลตัวอย่างอ้างอิงเมื่อยังไม่มีฟีดออนไลน์)
+   ============================================================ */
+var RICE_MILLS_DATABASE = [
+  {
+    id: 'm1',
+    sample: true,
+    name: 'โรงสีตัวอย่าง (พุทไธสง)',
+    district: 'พุทไธสง',
+    province: 'บุรีรัมย์',
+    address: 'ตัวอย่าง — ไม่ใช่ที่อยู่จริง',
+    distanceKm: 2.8,
+    phone: '',
+    varieties: {
+      'หอมมะลิ 105': { freshPrice: 13200, dryPrice: 16100, dryingCost: 400 },
+      'ข้าวเปลือกเหนียว': { freshPrice: 10200, dryPrice: 12400, dryingCost: 350 },
+      'ข้าวเจ้าทั่วไป': { freshPrice: 8900, dryPrice: 10500, dryingCost: 350 }
+    },
+    note: 'ตัวเลขสมมติเพื่อแสดงวิธีใช้งานและการคำนวณ ไม่ใช่ราคารับซื้อจริง'
+  }
+];
+
+var TH_MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function thDate(iso){var p=String(iso).split('-');if(p.length!==3)return '-';return Number(p[2])+' '+TH_MONTHS[Number(p[1])-1]+' '+(Number(p[0])+543)}
+function latestAsOf(){var best=null;allMills().forEach(function(m){if(m.asOf&&(!best||m.asOf>best))best=m.asOf});return best}
+
+var AREA_CATALOG={
+  'บุรีรัมย์':['เมืองบุรีรัมย์','คูเมือง','กระสัง','นางรอง','หนองกี่','ละหานทราย','ประโคนชัย','บ้านกรวด','พุทไธสง','ลำปลายมาศ','สตึก','ปะคำ','นาโพธิ์','หนองหงส์','พลับพลาชัย','ห้วยราช','โนนสุวรรณ','ชำนิ','บ้านใหม่ไชยพจน์','โนนดินแดง','บ้านด่าน','แคนดง','เฉลิมพระเกียรติ'],
+  'มหาสารคาม':['พยัคฆภูมิพิสัย'],
+  'สุรินทร์':['ชุมพลบุรี']
+};
+var HOME_LABEL='อ.พุทไธสง';
+var THAI_PROVINCES='กรุงเทพมหานคร,กระบี่,กาญจนบุรี,กาฬสินธุ์,กำแพงเพชร,ขอนแก่น,จันทบุรี,ฉะเชิงเทรา,ชลบุรี,ชัยนาท,ชัยภูมิ,ชุมพร,เชียงราย,เชียงใหม่,ตรัง,ตราด,ตาก,นครนายก,นครปฐม,นครพนม,นครราชสีมา,นครศรีธรรมราช,นครสวรรค์,นนทบุรี,นราธิวาส,น่าน,บึงกาฬ,บุรีรัมย์,ปทุมธานี,ประจวบคีรีขันธ์,ปราจีนบุรี,ปัตตานี,พระนครศรีอยุธยา,พะเยา,พังงา,พัทลุง,พิจิตร,พิษณุโลก,เพชรบุรี,เพชรบูรณ์,แพร่,ภูเก็ต,มหาสารคาม,มุกดาหาร,แม่ฮ่องสอน,ยโสธร,ยะลา,ร้อยเอ็ด,ระนอง,ระยอง,ราชบุรี,ลพบุรี,ลำปาง,ลำพูน,เลย,ศรีสะเกษ,สกลนคร,สงขลา,สตูล,สมุทรปราการ,สมุทรสงคราม,สมุทรสาคร,สระแก้ว,สระบุรี,สิงห์บุรี,สุโขทัย,สุพรรณบุรี,สุราษฎร์ธานี,สุรินทร์,หนองคาย,หนองบัวลำภู,อ่างทอง,อำนาจเจริญ,อุดรธานี,อุตรดิตถ์,อุทัยธานี,อุบลราชธานี'.split(',');
+var STORAGE_MY='riceV41MyMills';
+var userMills=[];
+function loadUserMills(){try{var a=JSON.parse(localStorage.getItem(STORAGE_MY)||'[]');userMills=Array.isArray(a)?a.filter(function(m){return m&&typeof m.name==='string'&&m.varieties}):[]}catch(e){userMills=[]}}
+function saveUserMills(){try{localStorage.setItem(STORAGE_MY,JSON.stringify(userMills));return true}catch(e){toast('พื้นที่จัดเก็บไม่เพียงพอ');return false}}
+
+var PRICE_FEED_URL='https://acs56010371022-hue.github.io/rice-prices/prices.json';
+var FEED_REFRESH_MS=10*60*1000, FEED_COOLDOWN_MS=60*1000, FEED_TIMEOUT_MS=8000, FEED_STALE_HOURS=72, STORAGE_FEED='riceV50FeedCache';
+if(PRICE_FEED_URL&&!/^https:\/\//.test(PRICE_FEED_URL))PRICE_FEED_URL='';
+var feed={mills:[],updatedAt:null,fetchedAt:null,state:PRICE_FEED_URL?'loading':'off',market:null,err:''};
+function allMills(){
+  /* เมื่อมีข้อมูลจริงจากฟีดแล้ว ให้ซ่อนโรงสีตัวอย่าง (sample) ออกไม่ให้ปะปนในสถิติ */
+  var base=feed.mills.length?RICE_MILLS_DATABASE.filter(function(m){return !m.asOf&&!m.sample}):RICE_MILLS_DATABASE;
+  return base.concat(feed.mills,userMills);
+}
+
+/* ---------- area helpers ---------- */
+function millsIn(province,district){
+  return allMills().filter(function(m){
+    if(province!=='all'&&m.province!==province)return false;
+    if(district!=='all'&&m.district!==district)return false;
+    return true;
+  });
+}
+function allProvinces(){
+  var out=THAI_PROVINCES.slice();
+  allMills().forEach(function(m){if(out.indexOf(m.province)<0)out.push(m.province)});
+  return out;
+}
+function districtsOf(province){
+  var list=(AREA_CATALOG[province]||[]).slice();
+  allMills().forEach(function(m){if(m.province===province&&list.indexOf(m.district)<0)list.push(m.district)});
+  return list.map(function(d,i){return {name:d,n:millsIn(province,d).length,i:i}})
+    .sort(function(a,b){return (b.n>0)-(a.n>0)||a.i-b.i});
+}
+function areaLabel(){
+  if(area.province==='all')return 'ทุกจังหวัดในแถบนี้';
+  if(area.district==='all')return 'จ.'+area.province+' (ทุกอำเภอ)';
+  return (area.district.indexOf('เมือง')===0?'':'อ.')+area.district+' จ.'+area.province;
+}
+function normText(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/(อำเภอ|จังหวัด|ตำบล|อ\.|จ\.|ต\.)/g,'')}
+
+function saveArea(){try{localStorage.setItem(STORAGE_AREA,JSON.stringify(area))}catch(e){}}
+function loadArea(){
+  try{
+    var a=JSON.parse(localStorage.getItem(STORAGE_AREA)||'null');
+    if(a&&typeof a.province==='string'&&typeof a.district==='string'){
+      if(a.province==='all'||allProvinces().indexOf(a.province)>=0){
+        area.province=a.province;
+        area.district=(a.province==='all')?'all':a.district;
+      }
+    }
+  }catch(e){}
+}
+
+/* ---------- area pickers ---------- */
+function fillProvinceSelect(){
+  var sel=$('provinceSel');sel.replaceChildren();
+  var o=document.createElement('option');o.value='all';o.textContent='ทุกจังหวัด ('+allMills().length+' แห่ง)';sel.appendChild(o);
+  allProvinces().forEach(function(p){
+    var op=document.createElement('option');op.value=p;var c=millsIn(p,'all').length;op.textContent='จ.'+p+(c?' ('+c+' แห่ง)':' (ยังไม่มีข้อมูล)');sel.appendChild(op);
+  });
+  sel.value=area.province;
+  if(sel.value!==area.province){area.province='all';area.district='all';sel.value='all';saveArea();}
+  if($('myProv')&&area.province!=='all')$('myProv').value=area.province;
+}
+function fillDistrictSelect(){
+  var sel=$('districtSel');sel.replaceChildren();
+  if(area.province==='all'){
+    var o0=document.createElement('option');o0.value='all';o0.textContent='ทุกอำเภอ';sel.appendChild(o0);sel.disabled=true;sel.value='all';return;
+  }
+  sel.disabled=false;
+  var o=document.createElement('option');o.value='all';o.textContent='ทุกอำเภอใน จ.'+area.province;sel.appendChild(o);
+  districtsOf(area.province).forEach(function(d){
+    var op=document.createElement('option');op.value=d.name;
+    op.textContent=d.name+(d.n?' ('+d.n+' แห่ง)':' (ยังไม่มีข้อมูล)');
+    sel.appendChild(op);
+  });
+  sel.value=area.district;
+  if(sel.value!==area.district){area.district='all';sel.value='all';saveArea();}
+}
+function fillChips(){
+  var box=$('locQuickChips');box.replaceChildren();
+  function add(label,prov,dist,active){
+    var b=document.createElement('button');b.type='button';b.className='chip'+(active?' active':'');b.textContent=label;
+    b.addEventListener('click',function(){setArea(prov,dist)});box.appendChild(b);
+  }
+  add('ทั้งหมด','all','all',area.province==='all');
+  if(area.province!=='all'){
+    add('ทั้ง จ.'+area.province,area.province,'all',area.district==='all');
+    districtsOf(area.province).filter(function(d){return d.n>0}).forEach(function(d){
+      add(d.name+' ('+d.n+')',area.province,d.name,area.district===d.name);
+    });
+  }else{
+    allProvinces().filter(function(p){return millsIn(p,'all').length>0}).forEach(function(p){add('จ.'+p+' ('+millsIn(p,'all').length+')',p,'all',false)});
+  }
+}
+function setArea(province,district){
+  area.province=province;area.district=province==='all'?'all':district;
+  saveArea();
+  $('searchMill').value='';
+  fillProvinceSelect();fillDistrictSelect();fillChips();
+  renderMillsDashboard();
+}
+function onProvinceChange(){setArea($('provinceSel').value,'all')}
+function onDistrictChange(){setArea(area.province,$('districtSel').value)}
+
+/* ---------- dashboard ---------- */
+function varietyData(m,vKey){return m.varieties[vKey]||null}
+
+function renderMillsDashboard(){
+  var vKey=$('filterVariety').value||'หอมมะลิ 105';
+  var sortMode=$('sortMode').value;
+  var kw=normText($('searchMill').value.trim());
+
+  var inArea=millsIn(area.province,area.district);
+  var filtered=inArea.filter(function(m){
+    if(!varietyData(m,vKey))return false;
+    if(!kw)return true;
+    return normText(m.name+m.district+m.province+m.address).indexOf(kw)!==-1;
+  });
+  filtered.sort(function(a,b){
+    var A=varietyData(a,vKey),B=varietyData(b,vKey);
+    var nv=function(x){return x==null?-1:x};
+    if(sortMode==='dryDesc')return nv(B.dryPrice)-nv(A.dryPrice);
+    if(sortMode==='distAsc')return (a.distanceKm==null?1e9:a.distanceKm)-(b.distanceKm==null?1e9:b.distanceKm);
+    return nv(B.freshPrice)-nv(A.freshPrice);
+  });
+
+  var maxFresh=0,maxFreshMill='-',maxDry=0,maxDryMill='-',sum=0,nFresh=0;
+  filtered.forEach(function(m){
+    var v=varietyData(m,vKey);
+    if(v.freshPrice!=null){
+      if(v.freshPrice>maxFresh){maxFresh=v.freshPrice;maxFreshMill=m.name}
+      sum+=v.freshPrice;nFresh++;
+    }
+    if(v.dryPrice!=null&&v.dryPrice>maxDry){maxDry=v.dryPrice;maxDryMill=m.name}
+  });
+  $('statMaxFresh').textContent=maxFresh?fmt(maxFresh,0):'-';
+  $('statMaxFreshMill').textContent=maxFreshMill;
+  $('statMaxDry').textContent=maxDry?fmt(maxDry,0):'-';
+  $('statMaxDryMill').textContent=maxDryMill;
+  $('statAvgFresh').textContent=nFresh?fmt(sum/nFresh,0):'-';
+  $('statCount').textContent=filtered.length+' แห่ง';
+  $('currentLocName').textContent=areaLabel();
+  $('areaBadge').textContent=kw?('ค้นหา: '+filtered.length+' แห่ง'):(area.district==='all'?area.province==='all'?'ทุกพื้นที่':'ทั้งจังหวัด':area.district);
+
+  var MR=feed.market, la=latestAsOf(), dd=$('dataDate'), parts=[];
+  if(la)parts.push('📅 ข้อมูลราคาจริงที่รวบรวมล่าสุด: '+thDate(la));
+  if(MR)parts.push('ราคาเฉลี่ยทั่วประเทศ (ข้าวเปลือกเจ้าหอมมะลิ 105) '+fmt(MR.avg,0)+' บ./ตัน'+(MR.min&&MR.max?' (ช่วง '+fmt(MR.min,0)+'–'+fmt(MR.max,0)+')':'')+' ณ '+thDate(MR.date)+' ('+MR.source+')');
+  if(parts.length){
+    var hasSample=filtered.some(function(m){return m.sample});
+    dd.textContent=parts.join(' • ')+(hasSample?' • รายการที่ไม่มีวันที่กำกับเป็นข้อมูลตัวอย่าง':'');
+    dd.style.display='';
+  }else{dd.style.display='none'}
+  renderFeedStatus();
+  var hint=$('searchHint');
+  hint.textContent=kw?('ผลค้นหา "'+$('searchMill').value.trim()+'" ใน '+areaLabel()+' พบ '+filtered.length+' จาก '+inArea.length+' แห่ง'):('แสดงโรงสีใน '+areaLabel()+' ทั้งหมด '+inArea.length+' แห่ง'+(sortMode==='distAsc'?' • ระยะทางวัดจาก '+HOME_LABEL:''));
+
+  var box=$('millsListContainer');box.replaceChildren();
+
+  if(!filtered.length){
+    var empty=document.createElement('div');
+    empty.style.cssText='text-align:center;padding:26px 10px;color:var(--muted)';
+    var t=document.createElement('div');t.style.cssText='font-size:2rem;margin-bottom:8px';t.textContent='🌾🔍';empty.appendChild(t);
+    var b=document.createElement('b');
+    if(kw)b.textContent='ไม่พบโรงสีที่ตรงกับคำค้นใน '+areaLabel();
+    else b.textContent='ยังไม่มีข้อมูลโรงสีใน '+areaLabel();
+    empty.appendChild(b);
+    var actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px';
+    if(kw){
+      var all=allMills().filter(function(m){return normText(m.name+m.district+m.province+m.address).indexOf(kw)!==-1});
+      if(all.length){
+        var b1=document.createElement('button');b1.type='button';b1.className='btn small';b1.style.cssText='width:auto;margin:0';
+        b1.textContent='ค้นหา "'+$('searchMill').value.trim()+'" ในทุกพื้นที่ ('+all.length+' แห่ง)';
+        b1.addEventListener('click',function(){var q=$('searchMill').value;area.province='all';area.district='all';saveArea();fillProvinceSelect();fillDistrictSelect();fillChips();$('searchMill').value=q;renderMillsDashboard()});
+        actions.appendChild(b1);
+      }
+      var b2=document.createElement('button');b2.type='button';b2.className='btn secondary small';b2.style.cssText='width:auto;margin:0';b2.textContent='ล้างคำค้น';
+      b2.addEventListener('click',function(){$('searchMill').value='';renderMillsDashboard()});actions.appendChild(b2);
+    }else{
+      if(area.province!=='all'&&area.district!=='all'&&millsIn(area.province,'all').length){
+        var b3=document.createElement('button');b3.type='button';b3.className='btn small';b3.style.cssText='width:auto;margin:0';
+        b3.textContent='ดูโรงสีทั้ง จ.'+area.province+' ('+millsIn(area.province,'all').length+' แห่ง)';
+        b3.addEventListener('click',function(){setArea(area.province,'all')});actions.appendChild(b3);
+      }
+      var b5=document.createElement('button');b5.type='button';b5.className='btn small';b5.style.cssText='width:auto;margin:0';b5.textContent='➕ เพิ่มโรงสีของฉันในพื้นที่นี้';
+      b5.addEventListener('click',openAddForm);actions.appendChild(b5);
+      var b4=document.createElement('button');b4.type='button';b4.className='btn secondary small';b4.style.cssText='width:auto;margin:0';b4.textContent='ดูทุกพื้นที่';
+      b4.addEventListener('click',function(){setArea('all','all')});actions.appendChild(b4);
+    }
+    empty.appendChild(actions);box.appendChild(empty);
+    return;
+  }
+
+  var html='';
+  filtered.forEach(function(mill,idx){
+    var vd=varietyData(mill,vKey);
+    var refOnly=vd.freshPrice==null;
+    var top=(idx===0&&mill.asOf&&filtered.length>1&&sortMode!=='distAsc')?'<span class="badge gold">👑 สูงสุด</span> ':'';
+    html+='<div class="mill-card">'+
+      '<div class="mill-top"><div>'+
+        '<div class="mill-name">'+escapeHtml(mill.name)+'</div>'+
+        '<div class="mill-loc"><span>📍 '+(mill.district==='ไม่ระบุ'?'':escapeHtml(mill.district)+', ')+'จ.'+escapeHtml(mill.province)+'</span>'+
+        (mill.distanceKm!=null?'<span>• ห่างจาก '+HOME_LABEL+' ราว '+escapeHtml(mill.distanceKm)+' กม.</span>':'')+'</div>'+
+      '</div><div>'+top+(mill.user?'<span class="badge">ของฉัน</span> ':'')+(mill.district==='ไม่ระบุ'?'':'<span class="badge blue">'+escapeHtml(mill.district)+'</span>')+'</div></div>'+
+      (refOnly?
+      '<div class="price-row"><div class="price-col"><span class="price-title">💰 ราคาที่ประกาศ (ไม่ระบุความชื้น)</span><div class="price-num">'+fmt(vd.refPrice,0)+'</div><span class="price-unit">บาท/ตัน</span></div></div>':
+      '<div class="price-row">'+
+        '<div class="price-col"><span class="price-title">🌾 ข้าวเกี่ยวสด (ชื้น 25%)</span><div class="price-num">'+fmt(vd.freshPrice,0)+'</div><span class="price-unit">บาท/ตัน</span></div>'+
+        '<div class="price-col" style="border-left:1px dashed var(--border)"><span class="price-title">☀️ ข้าวแห้ง (ชื้น 15%)</span><div class="price-num" style="color:var(--accent)">'+fmt(vd.dryPrice,0)+'</div><span class="price-unit">บาท/ตัน</span></div>'+
+      '</div>')+
+      '<div class="mill-details">'+
+        (mill.asOf
+          ?'<div style="color:var(--primary);font-weight:700">'+(mill.live?'🟢 ':'')+'📅 ราคาอัปเดตเมื่อ '+escapeHtml(thDate(mill.asOf))+' • แหล่งที่มา: '+escapeHtml(mill.source||'-')+'</div>'
+          :mill.user?'<div style="color:var(--muted)">✍️ ข้อมูลที่คุณกรอกเอง</div>'
+          :'<div style="color:#b45309;font-weight:700">⚠️ ตัวอย่างสมมติ เพื่อแสดงวิธีคำนวณ ไม่ใช่ราคาจริง</div>')+
+        '<div><b>พันธุ์:</b> '+escapeHtml(vKey)+(refOnly?'':' • <b>ค่าตาก/อบ:</b> '+fmt(vd.dryingCost,0)+' บาท/ตัน')+'</div>'+
+        '<div><b>ที่ตั้ง:</b> '+escapeHtml(mill.address)+'</div>'+
+        (mill.phone?'<div><b>โทร:</b> '+escapeHtml(mill.phone)+'</div>':'')+
+        (mill.note?'<div style="color:var(--text);font-size:.73rem">💡 <i>'+escapeHtml(mill.note)+'</i></div>':'')+
+      '</div>'+
+      '<div class="mill-actions">'+
+        (refOnly?'<div class="small" style="color:var(--muted);flex-basis:100%">แหล่งข้อมูลไม่ระบุความชื้น — กดปุ่มด้านล่าง แล้วกรอก "ความชื้นของข้าว" ให้ตรงกับที่โรงสีรับซื้อ (ถ้าไม่แน่ใจ โทรถามโรงสีก่อน)</div><button class="btn small" type="button" data-act="ref" data-id="'+escapeHtml(mill.id)+'">⚡ ใช้ราคานี้คำนวณ (กรอกความชื้นเอง)</button>':
+        '<button class="btn small" type="button" data-act="calc" data-id="'+escapeHtml(mill.id)+'">⚡ ใช้ราคานี้คำนวณจุดคุ้มทุน</button>'+
+        '<button class="btn secondary small" type="button" data-act="cmp" data-id="'+escapeHtml(mill.id)+'">⚖️ เปรียบเทียบ</button>')+
+        (mill.user?'<button class="btn danger small" type="button" data-act="del" data-id="'+escapeHtml(mill.id)+'">🗑️ ลบ</button>':'')+
+      '</div></div>';
+  });
+  box.innerHTML=html;
+}
+
+function findMillById(id){var a=allMills();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function applyMillPrice(millId,varietyKey){
+  var mill=findMillById(millId);if(!mill)return;
+  var v=varietyData(mill,varietyKey);if(!v||v.freshPrice==null)return;
+  $('variety').value=varietyKey;$('priceFresh').value=v.freshPrice;$('costDry').value=v.dryingCost;
+  $('moistureFresh').value=25;$('moistureStd').value=15;
+  $('appliedMillName').textContent=mill.name+' ('+mill.district+')';
+  $('appliedMillPriceInfo').textContent='สด: '+fmt(v.freshPrice,0)+' บ./ตัน • ค่าตาก: '+fmt(v.dryingCost,0)+' บ./ตัน';
+  $('appliedMillBanner').classList.remove('hidden');
+  showTab('calc');doCalculate(true);
+  toast('นำราคาจาก '+mill.name+' เข้าสู่การคำนวณแล้ว');
+}
+function applyRefPrice(millId,varietyKey){
+  var mill=findMillById(millId);if(!mill)return;
+  var v=varietyData(mill,varietyKey);if(!v||v.refPrice==null)return;
+  $('variety').value=varietyKey;$('priceFresh').value=v.refPrice;$('moistureFresh').value='';
+  $('appliedMillName').textContent=mill.name+(mill.district&&mill.district!=='ไม่ระบุ'?' ('+mill.district+')':'');
+  $('appliedMillPriceInfo').textContent='ราคาที่ประกาศ '+fmt(v.refPrice,0)+' บ./ตัน (ไม่ระบุความชื้น) — กรอกความชื้นให้ตรงกับที่โรงสีรับซื้อ';
+  $('appliedMillBanner').classList.remove('hidden');
+  showTab('calc');
+  doCalculate(true); /* ล้างผลคำนวณเก่าออกทันทีเพื่อป้องกันการบันทึก/แชร์ข้อมูลของโรงสีก่อนหน้า */
+  try{$('moistureFresh').focus()}catch(e){}
+  toast('ใส่ราคาแล้ว กรุณากรอกความชื้นของข้าว');
+}
+function applyMillCompare(millId,varietyKey){
+  var mill=findMillById(millId);if(!mill)return;
+  var v=varietyData(mill,varietyKey);if(!v||v.freshPrice==null)return;
+  $('cmpFresh').value=v.freshPrice;$('cmpDry').value=v.dryPrice;$('cmpCost').value=v.dryingCost;
+  $('cmpMoisture').value=25;$('cmpStd').value=15;
+  showTab('compare');doCompare(true);
+  toast('นำราคาจาก '+mill.name+' เข้าสู่การเปรียบเทียบแล้ว');
+}
+function clearAppliedMill(){$('appliedMillBanner').classList.add('hidden');toast('ล้างค่าอ้างอิงโรงสีแล้ว')}
+
+/* ============================================================
+   LIVE PRICE FEED (ดึงไฟล์ JSON ที่คุณดูแลเอง)
+   ============================================================ */
+var VKEYS=['หอมมะลิ 105','ข้าวเปลือกเหนียว','ข้าวเจ้าทั่วไป'];
+function okStr(v,max){return typeof v==='string'&&v.length<=max}
+function okPrice(v){return v===null||v===undefined||(typeof v==='number'&&isFinite(v)&&v>0&&v<200000)}
+function sanitizeFeed(raw){
+  if(!raw||typeof raw!=='object'||!Array.isArray(raw.mills))throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+  if(!/^\d{4}-\d{2}-\d{2}/.test(String(raw.updatedAt||'')))throw new Error('ไม่มี updatedAt');
+  if(raw.mills.length>1000)throw new Error('รายการมากเกินไป');
+  if(raw.mills.length===0)throw new Error('ไฟล์ราคาออนไลน์ยังไม่มีข้อมูลโรงสี');
+  var out=[];
+  raw.mills.forEach(function(m,i){
+    if(!m||!okStr(m.name,100)||!m.name||!okStr(m.province,40)||!m.province||!m.varieties||typeof m.varieties!=='object')return;
+    var vs={},any=false;
+    VKEYS.forEach(function(k){
+      var v=m.varieties[k];if(!v||typeof v!=='object')return;
+      if(![v.freshPrice,v.dryPrice,v.dryingCost,v.refPrice].every(okPrice))return;
+      var hasPair=v.freshPrice>0&&v.dryPrice>0, hasRef=v.refPrice>0;
+      if(!hasPair&&!hasRef)return;
+      vs[k]=hasPair?{freshPrice:v.freshPrice,dryPrice:v.dryPrice,dryingCost:v.dryingCost||0}:{freshPrice:null,dryPrice:null,dryingCost:null,refPrice:v.refPrice};
+      any=true;
+    });
+    if(!any)return;
+    out.push({id:'f'+i,name:m.name,province:m.province,district:okStr(m.district,40)&&m.district?m.district:'ไม่ระบุ',
+      address:okStr(m.address,120)?m.address:'',distanceKm:null,phone:okStr(m.phone,30)?m.phone:'',note:okStr(m.note,160)?m.note:'',
+      asOf:/^\d{4}-\d{2}-\d{2}$/.test(String(m.asOf||''))?m.asOf:String(raw.updatedAt).slice(0,10),
+      source:okStr(m.source,80)&&m.source?m.source:(okStr(raw.source,80)?raw.source:'ไม่ระบุแหล่ง'),varieties:vs,live:true});
+  });
+  if(!out.length)throw new Error('รายการในไฟล์ใช้ไม่ได้ทั้งหมด (ตรวจชื่อ จังหวัด และราคา)');
+  var mk=null;
+  if(raw.marketRef&&typeof raw.marketRef==='object'&&okPrice(raw.marketRef.avg)&&raw.marketRef.avg>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(raw.marketRef.date||''))&&okStr(raw.marketRef.source,80))
+    mk={date:raw.marketRef.date,avg:raw.marketRef.avg,min:okPrice(raw.marketRef.min)?raw.marketRef.min:null,max:okPrice(raw.marketRef.max)?raw.marketRef.max:null,source:raw.marketRef.source};
+  return {mills:out,updatedAt:String(raw.updatedAt),market:mk};
+}
+function applyFeedData(d,fetchedAt,state){
+  feed.mills=d.mills;feed.updatedAt=d.updatedAt;feed.market=d.market;feed.fetchedAt=fetchedAt;feed.state=state;feed.err='';
+}
+function loadFeedCache(){
+  if(!PRICE_FEED_URL)return false;
+  try{
+    var c=JSON.parse(localStorage.getItem(STORAGE_FEED)||'null');
+    if(c&&c.url===PRICE_FEED_URL&&c.data){applyFeedData(sanitizeFeed(c.data),c.fetchedAt,'cached');return true}
+  }catch(e){}
+  return false;
+}
+var feedBusy=false;
+function refreshFeed(manual){
+  if(!PRICE_FEED_URL){if(manual)toast('ยังไม่ได้ตั้งค่า URL แหล่งราคา');return}
+  if(feedBusy)return;
+  if(!manual&&feed.fetchedAt&&(Date.now()-new Date(feed.fetchedAt).getTime()<FEED_COOLDOWN_MS))return;
+  feedBusy=true;
+  if(manual)toast('กำลังโหลดราคาล่าสุด...');
+  var timer, settled=false;
+  var timeoutP=new Promise(function(_,rej){
+    timer=setTimeout(function(){settled=true;rej(new Error('หมดเวลาเชื่อมต่อ'))},FEED_TIMEOUT_MS);
+  });
+  Promise.race([fetch(PRICE_FEED_URL,{cache:'no-store',credentials:'omit'}),timeoutP])
+   .then(function(r){if(settled)return null;if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+   .then(function(raw){
+     if(settled||!raw)return;
+     var d=sanitizeFeed(raw),now=new Date().toISOString();
+     applyFeedData(d,now,'live');
+     try{localStorage.setItem(STORAGE_FEED,JSON.stringify({url:PRICE_FEED_URL,fetchedAt:now,data:raw}))}catch(e){}
+     if(manual)toast('อัปเดตราคาแล้ว');
+   })
+   .catch(function(e){
+     var em=String(e&&e.message||e);
+     feed.err=(e&&e.name==='AbortError')?'หมดเวลาเชื่อมต่อ':/JSON|Unexpected|end of/i.test(em)?'ไฟล์ prices.json ว่างหรือรูปแบบ JSON ไม่ถูกต้อง':/HTTP 404/.test(em)?'ไม่พบไฟล์ (404) ตรวจ URL/GitHub Pages':/Failed to fetch|NetworkError/i.test(em)?'ไม่มีอินเทอร์เน็ตหรือเชื่อมต่อไม่ได้':em;
+     if(feed.mills.length)feed.state='cached';else feed.state='error';
+     if(manual)toast('โหลดราคาไม่สำเร็จ ใช้ข้อมูลเดิม');
+   })
+   .then(function(){clearTimeout(timer);feedBusy=false;refreshAfterFeed()});
+}
+function refreshAfterFeed(){
+  fillProvinceSelect();fillDistrictSelect();fillChips();renderMillsDashboard();
+}
+function thDateTime(iso){
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(iso||'')))return thDate(iso);
+  var d=new Date(iso);if(isNaN(d))return '-';
+  var p=function(n){return String(n).padStart(2,'0')};
+  return d.getDate()+' '+TH_MONTHS[d.getMonth()]+' '+(d.getFullYear()+543)+' '+p(d.getHours())+':'+p(d.getMinutes())+' น.';
+}
+function renderFeedStatus(){
+  var el=$('feedStatus');if(!el)return;
+  var txt='',color='var(--muted)';
+  if(feed.state==='off'){txt='⚪ ยังไม่ได้เชื่อมต่อแหล่งราคาออนไลน์ — ใช้ข้อมูลที่มากับแอป';}
+  else if(feed.state==='loading'){txt='⏳ กำลังโหลดราคาล่าสุด...';}
+  else if(feed.state==='error'){txt='🔴 โหลดราคาออนไลน์ไม่สำเร็จ ('+feed.err+') — ใช้ข้อมูลที่มากับแอป';color='#b91c1c';}
+  else{
+    var ageH=(Date.now()-new Date(feed.updatedAt).getTime())/3600000;
+    var stale=ageH>FEED_STALE_HOURS;
+    txt=(feed.state==='live'?'🟢 ราคาออนไลน์':'🟠 ใช้ราคาที่บันทึกไว้ในเครื่อง'+(feed.err?' (โหลดล่าสุดไม่สำเร็จ: '+feed.err+')':''))+' • ผู้ดูแลข้อมูลอัปเดตเมื่อ '+thDateTime(feed.updatedAt)+' • แอปตรวจล่าสุด '+thDateTime(feed.fetchedAt);
+    if(stale){txt+=' ⚠️ ข้อมูลเก่ากว่า '+Math.round(FEED_STALE_HOURS/24)+' วัน โปรดยืนยันราคากับโรงสี';color='#b45309';}
+  }
+  el.textContent=txt;el.style.color=color;
+}
+
+/* ---------- โรงสีที่ผู้ใช้เพิ่มเอง ---------- */
+var VARIETY_LIST=[['หอมมะลิ 105','ข้าวเปลือกเจ้าหอมมะลิ 105'],['ข้าวเปลือกเหนียว','ข้าวเปลือกเหนียว กข.6'],['ข้าวเจ้าทั่วไป','ข้าวเปลือกเจ้าทั่วไป / กข.']];
+function buildAddForm(){
+  var ps=$('myProv');ps.replaceChildren();
+  allProvinces().forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;ps.appendChild(o)});
+  var box=$('myVarRows');box.replaceChildren();
+  VARIETY_LIST.forEach(function(v,i){
+    var wrap=document.createElement('div');wrap.style.cssText='margin-bottom:8px';
+    var t=document.createElement('div');t.className='small';t.style.fontWeight='700';t.textContent=v[1];wrap.appendChild(t);
+    var g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px';
+    [['สด','f'],['แห้ง 15%','d'],['ค่าตาก','c']].forEach(function(x){
+      var inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='any';inp.inputMode='decimal';inp.placeholder=x[0];inp.id='my_'+x[1]+i;inp.setAttribute('aria-label',v[1]+' '+x[0]);g.appendChild(inp);
+    });
+    wrap.appendChild(g);box.appendChild(wrap);
+  });
+}
+function openAddForm(){
+  var d=$('addMillBox');d.open=true;
+  if(area.province!=='all')$('myProv').value=area.province;
+  if(area.district!=='all')$('myDist').value=area.district;
+  d.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function addMyMill(){
+  var name=$('myName').value.trim();
+  if(!name){toast('กรุณากรอกชื่อโรงสี');return}
+  var vs={},any=false,firstVar=null;
+  for(var i=0;i<VARIETY_LIST.length;i++){
+    var f=$('my_f'+i).value.trim(),d=$('my_d'+i).value.trim(),c=$('my_c'+i).value.trim();
+    if(!f&&!d&&!c)continue;
+    var fn=Number(f),dn=Number(d),cn=c===''?0:Number(c);
+    if(!f||!d||!(fn>0)||!(dn>0)||!Number.isFinite(cn)||cn<0||fn>200000||dn>200000){toast('⚠️ '+VARIETY_LIST[i][1]+': ต้องกรอกราคาสดและราคาแห้งเป็นตัวเลขมากกว่า 0');return}
+    vs[VARIETY_LIST[i][0]]={freshPrice:fn,dryPrice:dn,dryingCost:cn};
+    if(!firstVar)firstVar=VARIETY_LIST[i][0];
+    any=true;
+  }
+  if(!any){toast('กรอกราคาอย่างน้อย 1 พันธุ์');return}
+  var prov=$('myProv').value,dist=$('myDist').value.trim()||'ไม่ระบุ';
+  var m={id:'u'+Date.now(),user:true,name:name,province:prov,district:dist,address:dist+' จ.'+prov,distanceKm:null,phone:$('myPhone').value.trim(),note:$('myNote').value.trim(),varieties:vs};
+  userMills.push(m);
+  if(!saveUserMills()){userMills.pop();return}
+  ['myName','myDist','myPhone','myNote'].forEach(function(id){$(id).value=''});
+  VARIETY_LIST.forEach(function(v,i){['f','d','c'].forEach(function(k){$('my_'+k+i).value=''})});
+  $('addMillBox').open=false;
+  /* ถ้าพันธุ์ที่เลือกกรองอยู่ไม่ได้กรอกไว้ ให้สลับไปพันธุ์ที่เพิ่งกรอกเพื่อให้เห็นรายการทันที */
+  var curVar=$('filterVariety').value;
+  if(!vs[curVar]&&firstVar)$('filterVariety').value=firstVar;
+  setArea(prov,dist);
+  if(millsIn(prov,dist).length===0)setArea(prov,'all');
+  toast('เพิ่มโรงสีแล้ว');
+}
+function deleteMyMill(id){
+  askConfirm('ลบโรงสี','ต้องการลบโรงสีนี้ออกจากรายการของฉันหรือไม่?','ลบ',true,function(){
+    userMills=userMills.filter(function(m){return m.id!==id});
+    saveUserMills();
+    fillProvinceSelect();fillDistrictSelect();fillChips();renderMillsDashboard();
+    toast('ลบโรงสีแล้ว');
+  });
+}
+
+/* ============================================================
+   CALCULATION ENGINE
+   ============================================================ */
+function calculateRice(input){
+ var P = validateNumber(input.freshPrice, 'ราคาข้าวสด');
+ var Mf = validateNumber(input.freshMoisture, 'ความชื้นข้าวสด', {min:0, max:99});
+ var Ms = validateNumber(input.standardMoisture, 'ความชื้นมาตรฐาน', {min:0, max:99});
+ var L = validateNumber(input.lossPercent, 'เปอร์เซ็นต์สูญเสีย', {min:0, max:99});
+ var C = validateNumber(input.dryingCost, 'ค่าตาก/อบ');
+ if(Mf <= Ms) throw new Error('ความชื้นข้าวสดต้องมากกว่าความชื้นมาตรฐาน');
+ if(input.costBasis !== 'fresh' && input.costBasis !== 'dry') throw new Error('กรุณาเลือกรูปแบบการคิดค่าตาก');
+ var moistureYield = (100 - Mf) / (100 - Ms);
+ var moistureLoss = (1 - moistureYield) * 100;
+ var finalYield = moistureYield * (1 - L / 100);
+ if(finalYield <= 0) throw new Error('น้ำหนักคงเหลือไม่ถูกต้อง กรุณาตรวจสอบข้อมูล');
+ var additionalLoss = moistureYield - finalYield;
+ var totalLoss = (1 - finalYield) * 100;
+ var costPerFreshTon = input.costBasis === 'fresh' ? C : C * finalYield;
+ var costPerDryTon = input.costBasis === 'dry' ? C : C / finalYield;
+ var breakEven = input.costBasis === 'fresh' ? (P + C) / finalYield : P / finalYield + C;
+ return {
+  freshPrice: P, freshMoisture: Mf, standardMoisture: Ms, lossPercent: L,
+  dryingCost: C, costBasis: input.costBasis, moistureYield: moistureYield,
+  finalYield: finalYield, moistureLoss: moistureLoss,
+  additionalLossPercent: additionalLoss * 100, totalLoss: totalLoss,
+  remainingKg: finalYield * 1000, dryKgBeforeLoss: moistureYield * 1000,
+  breakEven: breakEven, costPerFreshTon: costPerFreshTon, costPerDryTon: costPerDryTon
+ };
+}
+
+function calcInput(){
+ return {
+  freshPrice: num('priceFresh'),
+  freshMoisture: num('moistureFresh'),
+  standardMoisture: num('moistureStd'),
+  lossPercent: num('lossPercent'),
+  dryingCost: num('costDry'),
+  costBasis: $('costBasis').value
+ };
+}
+
+function renderCalc(r){
+ var basis = r.costBasis === 'fresh' ? 'ข้าวสด 1 ตัน' : 'ข้าวแห้ง 1 ตัน';
+ $('calcResult').innerHTML =
+  '<div class="small">ราคาข้าวแห้งขั้นต่ำที่ควรขาย</div>' +
+  '<div class="big">' + fmt(r.breakEven, 0) + ' บาท/ตัน</div>' +
+  '<div class="kv"><span>น้ำหนักหลังปรับความชื้น</span><span>' + fmt(r.dryKgBeforeLoss, 2) + ' กก.</span></div>' +
+  '<div class="kv"><span>สูญเสียจากความชื้น</span><span>' + fmt(r.moistureLoss, 2) + '%</span></div>' +
+  '<div class="kv"><span>สูญเสียเพิ่มเติม</span><span>' + fmt(r.additionalLossPercent, 2) + '%</span></div>' +
+  '<div class="kv"><span>น้ำหนักคงเหลือหลังสูญเสีย</span><span>' + fmt(r.remainingKg, 2) + ' กก.</span></div>' +
+  '<div class="kv"><span>สูญเสียรวม</span><span>' + fmt(r.totalLoss, 2) + '%</span></div>' +
+  '<div class="kv"><span>ค่าตาก/อบ</span><span>' + fmt(r.dryingCost, 0) + ' บาท/' + basis + '</span></div>' +
+  '<p style="margin-top:9px"><b>ข้อสรุป:</b> ต้องขายข้าวแห้งไม่น้อยกว่า <b>' + fmt(r.breakEven, 0) + ' บาท/ตัน</b> เพื่อให้ได้รายรับสุทธิเท่ากับการขายสดที่ <b>' + fmt(r.freshPrice, 0) + ' บาท/ตัน</b> ภายใต้สมมติฐานที่ระบุ</p>';
+ $('calcResult').classList.remove('hidden');
+}
+
+function doCalculate(silent){
+ try{
+  var r=calculateRice(calcInput());
+  r.variety=$('variety').value;r.date=new Date().toISOString();
+  lastCalculation=r;renderCalc(r);if(!silent)toast('คำนวณเรียบร้อย');
+ }catch(e){if(silent){lastCalculation=null;$('calcResult').classList.add('hidden')}else toast('⚠️ '+e.message)}
+}
+function doCompare(silent){
+ try{
+  var dryPrice=validateNumber(num('cmpDry'),'ราคาตลาดข้าวแห้ง');
+  var r=calculateRice({freshPrice:num('cmpFresh'),freshMoisture:num('cmpMoisture'),standardMoisture:num('cmpStd'),lossPercent:num('cmpLoss'),dryingCost:num('cmpCost'),costBasis:$('cmpBasis').value});
+  var dryRevenue=r.finalYield*dryPrice-(r.costBasis==='fresh'?r.dryingCost:r.dryingCost*r.finalYield);
+  var diff=dryRevenue-r.freshPrice;
+  var recommendation=diff>0?'ตากแล้วขายแห้งให้ผลตอบแทนสูงกว่า':diff<0?'ขายสดให้ผลตอบแทนสูงกว่า':'ผลตอบแทนเท่ากัน';
+  $('compareResult').innerHTML='<div class="result">'+
+   '<div class="kv"><span>รายรับจากขายสด (ต่อข้าวสด 1 ตัน)</span><span>'+fmt(r.freshPrice,0)+' บาท</span></div>'+
+   '<div class="kv"><span>น้ำหนักข้าวแห้งที่ขายได้</span><span>'+fmt(r.remainingKg,2)+' กก.</span></div>'+
+   '<div class="kv"><span>รายรับขายแห้งก่อนหักค่าตาก</span><span>'+fmt(r.finalYield*dryPrice,0)+' บาท</span></div>'+
+   '<div class="kv"><span>รายรับขายแห้งหลังหักค่าตาก</span><span>'+fmt(dryRevenue,0)+' บาท</span></div>'+
+   '<div class="big" style="font-size:1.35rem">'+(diff>=0?'+':'')+fmt(diff,0)+' บาท/ข้าวสด 1 ตัน</div>'+
+   '<p><b>ผลเปรียบเทียบ:</b> '+recommendation+'</p>'+
+   '<p class="small">ราคาขายแห้งที่ใช้: '+fmt(dryPrice,0)+' บาท/ตัน • จุดคุ้มทุน: '+fmt(r.breakEven,0)+' บาท/ตัน</p>'+
+  '</div>';
+  $('compareResult').classList.remove('hidden');
+  if(!silent)toast('เปรียบเทียบเรียบร้อย');
+ }catch(e){if(silent)$('compareResult').classList.add('hidden');else toast('⚠️ '+e.message)}
+}
+function doFarm(silent){
+ try{
+  var farmArea=validateNumber(num('area'),'พื้นที่',{min:0,allowZero:false});
+  var yieldRai=validateNumber(num('yieldRai'),'ผลผลิต',{min:0});
+  var price=validateNumber(num('sellKg'),'ราคาขาย',{min:0});
+  var cost=validateNumber(num('costRai'),'ต้นทุน',{min:0});
+  var totalKg=farmArea*yieldRai, revenue=totalKg*price, totalCost=farmArea*cost, profit=revenue-totalCost;
+  var breakEvenPrice=yieldRai>0?cost/yieldRai:null;
+  var roi=totalCost>0?profit/totalCost*100:null;
+  $('farmResult').innerHTML='<div class="big">'+fmt(profit,0)+' บาท</div>'+
+   '<div class="kv"><span>ผลผลิตรวม</span><span>'+fmt(totalKg,2)+' กก. ('+fmt(totalKg/1000,3)+' ตัน)</span></div>'+
+   '<div class="kv"><span>รายได้รวม</span><span>'+fmt(revenue,0)+' บาท</span></div>'+
+   '<div class="kv"><span>ต้นทุนรวม</span><span>'+fmt(totalCost,0)+' บาท</span></div>'+
+   '<div class="kv"><span>กำไร/ขาดทุนต่อไร่</span><span>'+fmt(profit/farmArea,0)+' บาท</span></div>'+
+   '<div class="kv"><span>ราคาขายคุ้มทุน</span><span>'+(breakEvenPrice===null?'ไม่สามารถคำนวณ':fmt(breakEvenPrice,2)+' บาท/กก.')+'</span></div>'+
+   '<div class="kv"><span>ROI</span><span>'+(roi===null?'ไม่ระบุ (ต้นทุนรวมเป็นศูนย์)':fmt(roi,1)+'%')+'</span></div>';
+  $('farmResult').classList.remove('hidden');
+  if(!silent)toast('คำนวณกำไรเรียบร้อย');
+ }catch(e){if(silent)$('farmResult').classList.add('hidden');else toast('⚠️ '+e.message)}
+}
+
+function getHistory(){try{var data=JSON.parse(localStorage.getItem(STORAGE_HISTORY)||'[]');return Array.isArray(data)?data:[]}catch(e){return []}}
+function saveHistory(){
+ if(!lastCalculation){toast('กรุณากรอกข้อมูลให้ถูกต้องก่อนบันทึก');return}
+ var h=getHistory();h.unshift(Object.assign({},lastCalculation,{date:new Date().toISOString()}));if(h.length>500)h.length=500;
+ try{localStorage.setItem(STORAGE_HISTORY,JSON.stringify(h));toast('บันทึกประวัติแล้ว')}catch(e){toast('พื้นที่จัดเก็บไม่เพียงพอ')}
+}
+function loadHistory(){
+ var h=getHistory(), box=$('historyList');
+ if(!h.length){box.innerHTML='<div class="small" style="text-align:center;padding:22px">ยังไม่มีประวัติการคำนวณ<br>ไปที่แท็บ "คำนวณ" แล้วกด "บันทึกผล"</div>';return}
+ var n=function(v,d){return (v===undefined||v===null||v===''||!Number.isFinite(Number(v)))?'-':fmt(v,d)};
+ var pc=function(v,d){return n(v,d)==='-'?'-':n(v,d)+'%'};
+ var head='<div class="h-count">บันทึกไว้ '+h.length+' รายการ (ใหม่สุดอยู่บนสุด) แต่ละรายการคือผลจากแท็บ "คำนวณ" ที่กด "บันทึกผล" ไว้</div>';
+ box.innerHTML=head+h.map(function(x,i){
+  var basis=x.costBasis==='dry'?'ข้าวแห้ง 1 ตัน':'ข้าวสด 1 ตัน';
+  return '<div class="history hist">'+
+   '<div class="h-top"><div><strong class="h-var">'+escapeHtml(x.variety||'ไม่ระบุพันธุ์')+'</strong><div class="small">'+new Date(x.date).toLocaleString('th-TH')+'</div></div><button class="btn secondary h-del" type="button" data-delete="'+i+'">ลบ</button></div>'+
+   '<div class="h-big"><span class="small">ราคาข้าวแห้งขั้นต่ำที่ควรขาย</span><b>'+n(x.breakEven,0)+' บาท/ตัน</b></div>'+
+   '<div class="kv"><span>ราคาข้าวสด</span><span>'+n(x.freshPrice,0)+' บาท/ตัน</span></div>'+
+   '<div class="kv"><span>ความชื้น (สด → มาตรฐาน)</span><span>'+pc(x.freshMoisture,1)+' → '+pc(x.standardMoisture,1)+'</span></div>'+
+   '<div class="kv"><span>สูญเสียเพิ่มเติม</span><span>'+pc(x.lossPercent,1)+'</span></div>'+
+   '<div class="kv"><span>ค่าตาก/อบ</span><span>'+n(x.dryingCost,0)+' บาท/'+basis+'</span></div>'+
+   '<div class="kv"><span>ข้าวแห้งที่ได้ (จากข้าวสด 1 ตัน)</span><span>'+n(x.remainingKg,1)+' กก.</span></div>'+
+   '<div class="kv"><span>สูญเสียรวม</span><span>'+pc(x.totalLoss,2)+'</span></div>'+
+  '</div>'}).join('');
+ box.querySelectorAll('[data-delete]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var idx=Number(b.dataset.delete);
+   askConfirm('ลบรายการประวัติ','ต้องการลบรายการคำนวณนี้หรือไม่?','ลบ',true,function(){
+    var a=getHistory();a.splice(idx,1);
+    try{localStorage.setItem(STORAGE_HISTORY,JSON.stringify(a))}catch(e){}
+    loadHistory();toast('ลบรายการแล้ว');
+   });
+  });
+ });
+}
+
+function buildCsvText(h){
+ var cols=['date','variety','freshPrice','freshMoisture','standardMoisture','lossPercent','dryingCost','costBasis','remainingKg','breakEven'];
+ var rows=h.map(function(o){
+  return cols.map(function(k){
+   var v=(o[k]===undefined||o[k]===null)?'':String(o[k]);
+   return '"'+v.replace(/"/g,'""')+'"';
+  }).join(',');
+ });
+ return '\ufeff'+[cols.join(',')].concat(rows).join('\r\n');
+}
+function exportCSV(){
+ var h=getHistory();if(!h.length){toast('ไม่มีข้อมูลสำหรับส่งออก');return}
+ var csv=buildCsvText(h);
+ var filename='rice_calculator_history.csv';
+ var isWebView=/\bwv\b|Android.*Version\/[\d.]+/i.test(navigator.userAgent);
+ /* 1) Android WebView / Mobile Share File ถ้าอุปกรณ์รองรับ */
+ if(isWebView&&navigator.share&&typeof File==='function'){
+  try{
+   var file=new File([csv],filename,{type:'text/csv'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({title:'ประวัติคำนวณราคาข้าว (CSV)',files:[file]}).then(function(){toast('ส่งออก CSV แล้ว')}).catch(function(){});
+    return;
+   }
+  }catch(e){}
+ }
+ /* 2) Standard Browser Blob Download */
+ try{
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1500);
+  if(isWebView&&navigator.clipboard){
+   navigator.clipboard.writeText(csv).then(function(){toast('ส่งออก/คัดลอกข้อมูล CSV แล้ว')}).catch(function(){toast('ส่งออก CSV แล้ว')});
+  }else{
+   toast('ส่งออก CSV แล้ว');
+  }
+ }catch(e){
+  if(navigator.clipboard){
+   navigator.clipboard.writeText(csv).then(function(){toast('คัดลอกข้อมูล CSV ไปยังคลิปบอร์ดแล้ว')}).catch(function(){toast('อุปกรณ์ไม่รองรับการส่งออกไฟล์')});
+  }else{toast('อุปกรณ์ไม่รองรับการส่งออกไฟล์')}
+ }
+}
+function clearHistory(){
+ var h=getHistory();if(!h.length){toast('ไม่มีประวัติให้ล้าง');return}
+ askConfirm('ล้างประวัติทั้งหมด','ยืนยันลบประวัติการคำนวณทั้งหมด ('+h.length+' รายการ) หรือไม่?','ล้างทั้งหมด',true,function(){
+  localStorage.removeItem(STORAGE_HISTORY);loadHistory();toast('ล้างประวัติแล้ว');
+ });
+}
+function shareResult(){
+ if(!lastCalculation){toast('กรุณากรอกข้อมูลให้ถูกต้องก่อนแชร์');return}
+ var r=lastCalculation;
+ var text='🌾 เช็กราคาข้าว คุ้มทุนชาวนา\nพันธุ์: '+r.variety+'\nราคาข้าวสด: '+fmt(r.freshPrice,0)+' บาท/ตัน\nความชื้น: '+r.freshMoisture+'% → '+r.standardMoisture+'%\nน้ำหนักคงเหลือ: '+fmt(r.remainingKg,2)+' กก./ข้าวสด 1 ตัน\nสูญเสียรวม: '+fmt(r.totalLoss,2)+'%\nราคาข้าวแห้งขั้นต่ำ: '+fmt(r.breakEven,0)+' บาท/ตัน';
+ if(navigator.share){navigator.share({title:'ผลคำนวณราคาข้าว',text:text}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast('คัดลอกผลคำนวณแล้ว')}).catch(function(){toast('อุปกรณ์ไม่รองรับการแชร์')})}
+ else{toast('อุปกรณ์ไม่รองรับการแชร์')}
+}
+
+function setTheme(theme,persist){
+ if(persist===undefined)persist=true;
+ var selected=theme==='dark'?'dark':'light';
+ document.documentElement.setAttribute('data-theme',selected);
+ document.documentElement.style.colorScheme=selected;
+ var pageBg=selected==='dark'?'#0f172a':'#f0f4f8';
+ var pageText=selected==='dark'?'#f1f5f9':'#1f2937';
+ document.documentElement.style.backgroundColor=pageBg;
+ document.body.style.backgroundColor=pageBg;
+ document.body.style.color=pageText;
+ var main=document.querySelector('main');
+ if(main){main.style.backgroundColor=pageBg;main.style.color=pageText;}
+ $('themeBtn').textContent=selected==='dark'?'☀️':'🌙';
+ $('themeBtn').setAttribute('aria-label',selected==='dark'?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');
+ var meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',selected==='dark'?'#0f172a':'#16a34a');
+ if(persist){try{localStorage.setItem(STORAGE_THEME,selected)}catch(e){}}
+}
+function showTab(name){
+ currentTab=name;
+ document.querySelectorAll('.tab').forEach(function(x){
+  var on=x.dataset.tab===name;
+  x.classList.toggle('active',on);
+  x.setAttribute('aria-selected',on?'true':'false');
+ });
+ document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('active',x.id==='panel-'+name)});
+ document.querySelectorAll('[data-nav]').forEach(function(x){x.classList.toggle('on',x.dataset.nav===name)});
+ if(name==='history')loadHistory();
+}
+
+var savedTheme='light';
+try{savedTheme=localStorage.getItem(STORAGE_THEME)||'light'}catch(e){}
+setTheme(savedTheme,false);
+
+/* ---- live recalculation: single clean listener per field ---- */
+[
+ [['variety','priceFresh','moistureFresh','moistureStd','lossPercent','costDry','costBasis'],doCalculate],
+ [['cmpFresh','cmpDry','cmpMoisture','cmpStd','cmpLoss','cmpCost','cmpBasis'],doCompare],
+ [['area','yieldRai','sellKg','costRai'],doFarm]
+].forEach(function(pair){
+ var ids=pair[0], fn=pair[1];
+ ids.forEach(function(id){
+  var el=$(id);if(!el)return;
+  var evt=(el.tagName==='SELECT')?'change':'input';
+  el.addEventListener(evt,function(){fn(true)});
+ });
+});
+
+/* ---- drawers & Android back button support ---- */
+var DRAWERS=['navDrawer','guidePanel'];
+function setDrawer(id,open){var e=$(id);e.classList.toggle('open',open);e.setAttribute('aria-hidden',open?'false':'true')}
+function openDrawer(id){DRAWERS.forEach(function(d){setDrawer(d,d===id)});$('scrim').classList.add('open');syncBodyScroll();pushModalState('drawer')}
+function closeDrawers(){DRAWERS.forEach(function(d){setDrawer(d,false)});$('scrim').classList.remove('open');syncBodyScroll()}
+function pushModalState(tag){try{if(history.state&&history.state.modal===tag)return;history.pushState({modal:tag},'')}catch(e){}}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeConfirm();closeDrawers();closePrivacy()}});
+window.addEventListener('popstate',function(){
+ if(!$('confirmModal').classList.contains('hidden')){closeConfirm();return}
+ if(!$('privacyView').hidden){closePrivacy();return}
+ if(DRAWERS.some(function(d){return $(d).classList.contains('open')})){closeDrawers();return}
+ if(currentTab!=='mills'){showTab('mills')}
+});
+
+var tx=null,ty=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+ if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=Math.abs(e.changedTouches[0].clientY-ty);
+ if(dy<60){if(tx<22&&dx>70)openDrawer('navDrawer');else if(dx<-70&&$('navDrawer').classList.contains('open'))closeDrawers();else if(dx>70&&$('guidePanel').classList.contains('open'))closeDrawers()}
+ tx=null;
+},{passive:true});
+
+function navToTab(name){showTab(name);closeDrawers();window.scrollTo(0,0)}
+function toggleTheme(){var cur=document.documentElement.getAttribute('data-theme')||'light';setTheme(cur==='dark'?'light':'dark')}
+
+/* ---- privacy policy ---- */
+var DEV_NAME='SarawNuii';
+var DEV_EMAIL='sarawutkongthaisong2410@gmail.com';
+var PRIVACY={
+ th:{title:'นโยบายความเป็นส่วนตัว',updated:'ปรับปรุงล่าสุด: 1 ธันวาคม 2569',
+ intro:'นโยบายนี้อธิบายว่าแอป "เช็กราคาข้าว คุ้มทุนชาวนา" ("แอป") ซึ่งใช้ดูราคาโรงสีอ้างอิงและคำนวณจุดคุ้มทุน จัดการข้อมูลของคุณอย่างไร พัฒนาโดย '+DEV_NAME+' ("เรา")',
+ sections:[
+  ['1. สรุปสั้น ๆ',['แอปคำนวณทั้งหมดบนอุปกรณ์ของคุณ เราไม่เก็บ ไม่รวบรวม และไม่ส่งข้อมูลของคุณไปยังเซิร์ฟเวอร์ใด ๆ']],
+  ['2. ข้อมูลที่แอปเก็บในเครื่อง',[
+   'ตัวเลขที่กรอกเพื่อคำนวณ เช่น ราคา ความชื้น ค่าตาก พื้นที่ และผลผลิต ใช้แสดงผลบนหน้าจอเท่านั้น แอปไม่บันทึกค่าเหล่านี้โดยอัตโนมัติ',
+   'เมื่อคุณกด "บันทึกผล" แอปจะเก็บผลการคำนวณหนึ่งรายการ (วันที่ พันธุ์ข้าว ราคาข้าวสด ความชื้น ค่าตาก และผลที่คำนวณได้) ไว้ในพื้นที่จัดเก็บภายในเครื่อง (local storage) ของแอปเท่านั้น สูงสุด 500 รายการ',
+   'แอปจำโหมดสว่าง/มืด และจังหวัด/อำเภอที่คุณเลือกในแท็บ "ราคาโรงสี" ไว้ในเครื่องเช่นกัน (ไม่ใช้ตำแหน่ง GPS ของคุณ)',
+   'โรงสีที่คุณเพิ่มเอง (ชื่อ จังหวัด อำเภอ เบอร์โทรและราคาที่คุณกรอก) จะเก็บในพื้นที่จัดเก็บภายในเครื่องเท่านั้น และลบได้ทุกเมื่อด้วยปุ่ม "ลบ" บนรายการ',
+   'รายชื่อและราคาโรงสีมาจากข้อมูลที่บรรจุในแอปและไฟล์ราคาออนไลน์ของผู้พัฒนา (เก็บสำเนาล่าสุดไว้ในเครื่อง) โดยไม่ส่งข้อมูลของคุณไปที่ใด',
+   'คุณลบประวัติทีละรายการ หรือใช้ปุ่ม "ล้างประวัติ" ได้ทุกเมื่อ หรือถอนการติดตั้ง/ล้างข้อมูลแอปเพื่อลบทั้งหมด']],
+  ['3. ข้อมูลที่เราไม่เก็บ',[['ไม่ต้องสมัครสมาชิกหรือเข้าสู่ระบบ','ไม่เก็บชื่อ อีเมล เบอร์โทร หรือข้อมูลระบุตัวตน','ไม่เก็บตำแหน่งที่ตั้ง รายชื่อติดต่อ รูปภาพ ไมโครโฟน หรือกล้อง','ไม่ใช้เครื่องมือวิเคราะห์การใช้งาน (analytics) โฆษณา หรือตัวติดตาม','ไม่ขาย ไม่แบ่งปัน และไม่เปิดเผยข้อมูลแก่บุคคลที่สาม']]],
+  ['4. การแชร์และการส่งออก',[
+   'ปุ่ม "แชร์ผล" จะเปิดเมนูแชร์ของระบบในเครื่อง หรือคัดลอกข้อความผลลัพธ์ไปยังคลิปบอร์ด เฉพาะเมื่อคุณกดเท่านั้น ข้อความจะถูกส่งไปยังแอปปลายทางที่คุณเลือก เราไม่ได้รับสำเนา',
+   'ปุ่ม "ส่งออก CSV" สร้างไฟล์บนอุปกรณ์ของคุณ เราไม่ได้รับสำเนา หากคุณนำไฟล์หรือข้อความไปแชร์ต่อ การดูแลข้อมูลหลังจากนั้นเป็นความรับผิดชอบของคุณและผู้ให้บริการนั้น ๆ']],
+  ['5. การเชื่อมต่ออินเทอร์เน็ต',['การคำนวณทำงานแบบออฟไลน์ เมื่อมีอินเทอร์เน็ต แอปจะดาวน์โหลดไฟล์ราคาโรงสีสาธารณะ (JSON) จากเซิร์ฟเวอร์ของผู้พัฒนา เป็นระยะ และเมื่อกดปุ่ม "รีเฟรช" แอปไม่ส่งข้อมูลที่คุณกรอกหรือบันทึกไปที่ใด คำขอดาวน์โหลดไม่มีคุกกี้หรือข้อมูลระบุตัวตน แต่เซิร์ฟเวอร์ที่โฮสต์ไฟล์อาจเห็นที่อยู่ IP และประเภทอุปกรณ์ของคุณตามปกติของการเชื่อมต่ออินเทอร์เน็ต แอปเก็บสำเนาไฟล์ราคาล่าสุดไว้ในเครื่องเพื่อใช้ตอนออฟไลน์']],
+  ['6. ความปลอดภัยและการสูญหายของข้อมูล',['ข้อมูลประวัติอาจสูญหายได้หากคุณล้างข้อมูลแอป ถอนการติดตั้งแอป หรืออุปกรณ์เสียหาย เราแนะนำให้ส่งออกข้อมูลสำรองเป็นระยะ และตั้งล็อกหน้าจอเครื่อง']],
+  ['7. ข้อมูลของเด็ก',['แอปไม่ได้ออกแบบมาสำหรับเด็กอายุต่ำกว่า 13 ปี และเราไม่เก็บข้อมูลส่วนบุคคลของผู้ใช้ทุกวัย']],
+  ['8. การเปลี่ยนแปลงนโยบาย',['หากเพิ่มฟีเจอร์ที่มีผลต่อข้อมูล (เช่น การบันทึกบนคลาวด์ หรือโฆษณา) เราจะปรับปรุงนโยบายนี้และแจ้งให้ทราบก่อนเริ่มใช้งาน']],
+  ['9. ติดต่อเรา',['หากมีคำถามเกี่ยวกับนโยบายนี้ ติดต่อได้ที่: '+DEV_EMAIL]]]},
+ en:{title:'Privacy Policy',updated:'Last updated: December 1, 2026',
+ intro:'This policy explains how the "เช็กราคาข้าว คุ้มทุนชาวนา" (Rice Price Check & Break-even) app (the "App"), used to calculate rice prices and break-even points, handles your information. The App is developed by '+DEV_NAME+' ("we", "us").',
+ sections:[
+  ['1. Summary',['All calculations happen on your device. We do not collect, store on our servers, or transmit your data.']],
+  ['2. Data the App keeps on your device',[
+   'Numbers you enter to calculate, such as prices, moisture, drying cost, area and yield, are used only for on-screen results. The App does not save them automatically.',
+   'When you tap "Save", the App stores one calculation record (date, rice variety, fresh price, moisture, drying cost and the calculated result) in the App\'s local storage on your device only, up to 500 records.',
+   'The App also remembers your light/dark mode and the province/district you pick in the "Mill prices" tab on your device (it does not use your GPS location).',
+   'Mills you add yourself (name, province, district, phone and the prices you type) are stored only in the App\'s local storage on your device, and you can delete them any time with the "Delete" button.',
+   'Mill names and prices come from data bundled in the App and the developer\'s online price file (latest copy cached on your device); nothing about you is sent anywhere.',
+   'You can delete records one by one, use "Clear history" at any time, or uninstall the App / clear its data to remove everything.']],
+  ['3. What we do not collect',[['No account or sign-in is required.','No name, email, phone number, or other identifying information.','No location, contacts, photos, microphone, or camera data.','No analytics, advertising, or trackers.','We do not sell, share, or disclose data to third parties.']]],
+  ['4. Sharing and export',[
+   'The "Share" button opens your device\'s share sheet or copies the result text to your clipboard, only when you tap it. The text goes to the app you choose and we do not receive a copy.',
+   'The "Export CSV" button creates a file on your device and we do not receive a copy. If you share the file or text elsewhere, handling of that data is your responsibility and that of the service you use.']],
+  ['5. Internet connection',['Calculations work offline. When online, the App periodically, and when you tap "Refresh", downloads a public mill-price file (JSON) from the developer\'s server. The App does not send anything you enter or save. The request carries no cookies or identifiers, but the hosting server may see your IP address and device type as with any internet request. The App keeps a copy of the latest price file on your device for offline use.']],
+  ['6. Security and data loss',['History may be lost if you clear the App\'s data, uninstall the App, or the device is damaged. We recommend exporting backups regularly and protecting your device with a screen lock.']],
+  ['7. Children',['The App is not designed for children under 13, and we do not collect personal information from users of any age.']],
+  ['8. Changes to this policy',['If we add features that affect your data (such as cloud saving or ads), we will update this policy and notify you before they take effect.']],
+  ['9. Contact us',['For questions about this policy, contact: '+DEV_EMAIL]]]}};
+var pvLang='th';
+function renderPrivacy(){
+ var d=PRIVACY[pvLang],body=$('pvBody');body.replaceChildren();
+ var add=function(tag,text,cls){var n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;body.appendChild(n);return n};
+ add('h2',d.title);add('p',d.updated,'small');add('p',d.intro);
+ d.sections.forEach(function(sec){
+  add('h3',sec[0]);
+  sec[1].forEach(function(it){
+   if(Array.isArray(it)){var ul=document.createElement('ul');it.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});body.appendChild(ul)}
+   else add('p',it);
+  });
+ });
+ $('pvTitle').textContent=d.title;
+ $('pvTH').classList.toggle('on',pvLang==='th');$('pvEN').classList.toggle('on',pvLang==='en');
+}
+function openPrivacy(){renderPrivacy();$('privacyView').hidden=false;$('privacyView').scrollTop=0;syncBodyScroll();pushModalState('privacy')}
+function closePrivacy(){$('privacyView').hidden=true;syncBodyScroll()}
+function setPrivacyLang(l){pvLang=l;renderPrivacy()}
+
+/* ---- events: mill card buttons (delegation) ---- */
+$('millsListContainer').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button[data-act]'):null;if(!b)return;
+  var v=$('filterVariety').value||'หอมมะลิ 105';
+  if(b.getAttribute('data-act')==='calc')applyMillPrice(b.getAttribute('data-id'),v);
+  else if(b.getAttribute('data-act')==='ref')applyRefPrice(b.getAttribute('data-id'),v);
+  else if(b.getAttribute('data-act')==='del')deleteMyMill(b.getAttribute('data-id'));
+  else applyMillCompare(b.getAttribute('data-id'),v);
+});
+
+/* ---- init ---- */
+loadUserMills();loadFeedCache();loadArea();buildAddForm();
+fillProvinceSelect();fillDistrictSelect();fillChips();
+renderMillsDashboard();
+showTab('mills');
+doCalculate(true);doCompare(true);doFarm(true);
+refreshFeed(false);
+setInterval(function(){if(!document.hidden)refreshFeed(false)},FEED_REFRESH_MS);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshFeed(false)});
+window.addEventListener('online',function(){refreshFeed(false)});
+</script>
+</body>
+</html>

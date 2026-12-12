@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16a34a">
+<title>นโยบายความเป็นส่วนตัว — เช็กราคาข้าว คุ้มทุนชาวนา</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun','Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75}
+header{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:18px 16px}
+.wrap{max-width:780px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:1.2rem;font-weight:800}
+.lang-btns{display:flex;gap:6px}
+.lang-btns button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;background:#ffffff30;color:#fff}
+.lang-btns button.on{background:#fff;color:#15803d}
+main{padding:22px 16px 48px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+h2{font-size:1.3rem;margin-bottom:4px;color:#111827}
+.muted{font-size:.85rem;color:#6b7280;margin-bottom:14px}
+h3{font-size:1.02rem;color:#15803d;margin:20px 0 6px}
+p,li{font-size:.94rem;margin:6px 0}
+ul{padding-left:22px;margin:6px 0}
+footer{text-align:center;font-size:.8rem;color:#6b7280;margin-top:20px}
+</style>
+<body>
+<header>
+ <div class="wrap top">
+  <h1>🌾 เช็กราคาข้าว คุ้มทุนชาวนา</h1>
+  <div class="lang-btns">
+   <button type="button" id="btnTH" class="on" onclick="setLang('th')">ภาษาไทย</button>
+   <button type="button" id="btnEN" onclick="setLang('en')">English</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="card" id="content"></div>
+ <footer>© 2026 SarawNuii • เช็กราคาข้าว คุ้มทุนชาวนา</footer>
+</main>
+<script>
+'use strict';
+var DEV_NAME='SarawNuii';
+var DEV_EMAIL='sarawutkongthaisong2410@gmail.com';
+var PRIVACY={
+ th:{
+  title:'นโยบายความเป็นส่วนตัว (Privacy Policy)',
+  updated:'ปรับปรุงล่าสุด: 1 ธันวาคม 2569',
+  intro:'นโยบายนี้อธิบายว่าแอป "เช็กราคาข้าว คุ้มทุนชาวนา" ("แอป") ซึ่งใช้ดูราคาโรงสีอ้างอิงและคำนวณจุดคุ้มทุน จัดการข้อมูลของคุณอย่างไร พัฒนาโดย '+DEV_NAME+' ("เรา")',
+  sections:[
+   ['1. สรุปสั้น ๆ',['แอปคำนวณทั้งหมดบนอุปกรณ์ของคุณ เราไม่เก็บ ไม่รวบรวม และไม่ส่งข้อมูลของคุณไปยังเซิร์ฟเวอร์ใด ๆ']],
+   ['2. ข้อมูลที่แอปเก็บในเครื่อง',[
+    'ตัวเลขที่กรอกเพื่อคำนวณ เช่น ราคา ความชื้น ค่าตาก พื้นที่ และผลผลิต ใช้แสดงผลบนหน้าจอเท่านั้น แอปไม่บันทึกค่าเหล่านี้โดยอัตโนมัติ',
+    'เมื่อคุณกด "บันทึกผล" แอปจะเก็บผลการคำนวณหนึ่งรายการ (วันที่ พันธุ์ข้าว ราคาข้าวสด ความชื้น ค่าตาก และผลที่คำนวณได้) ไว้ในพื้นที่จัดเก็บภายในเครื่อง (local storage) ของแอปเท่านั้น สูงสุด 500 รายการ',
+    'แอปจำโหมดสว่าง/มืด และจังหวัด/อำเภอที่คุณเลือกในแท็บ "ราคาโรงสี" ไว้ในเครื่องเช่นกัน (ไม่ใช้ตำแหน่ง GPS ของคุณ)',
+    'โรงสีที่คุณเพิ่มเอง (ชื่อ จังหวัด อำเภอ เบอร์โทรและราคาที่คุณกรอก) จะเก็บในพื้นที่จัดเก็บภายในเครื่องเท่านั้น และลบได้ทุกเมื่อด้วยปุ่ม "ลบ" บนรายการ',
+    'รายชื่อและราคาโรงสีมาจากข้อมูลที่บรรจุในแอปและไฟล์ราคาออนไลน์ของผู้พัฒนา (เก็บสำเนาล่าสุดไว้ในเครื่อง) โดยไม่ส่งข้อมูลของคุณไปที่ใด',
+    'คุณลบประวัติทีละรายการ หรือใช้ปุ่ม "ล้างประวัติ" ได้ทุกเมื่อ หรือถอนการติดตั้ง/ล้างข้อมูลแอปเพื่อลบทั้งหมด'
+   ]],
+   ['3. ข้อมูลที่เราไม่เก็บ',[[
+    'ไม่ต้องสมัครสมาชิกหรือเข้าสู่ระบบ',
+    'ไม่เก็บชื่อ อีเมล เบอร์โทร หรือข้อมูลระบุตัวตน',
+    'ไม่เก็บตำแหน่งที่ตั้ง รายชื่อติดต่อ รูปภาพ ไมโครโฟน หรือกล้อง',
+    'ไม่ใช้เครื่องมือวิเคราะห์การใช้งาน (analytics) โฆษณา หรือตัวติดตาม',
+    'ไม่ขาย ไม่แบ่งปัน และไม่เปิดเผยข้อมูลแก่บุคคลที่สาม'
+   ]]],
+   ['4. การแชร์และการส่งออก',[
+    'ปุ่ม "แชร์ผล" จะเปิดเมนูแชร์ของระบบในเครื่อง หรือคัดลอกข้อความผลลัพธ์ไปยังคลิปบอร์ด เฉพาะเมื่อคุณกดเท่านั้น ข้อความจะถูกส่งไปยังแอปปลายทางที่คุณเลือก เราไม่ได้รับสำเนา',
+    'ปุ่ม "ส่งออก CSV" สร้างไฟล์บนอุปกรณ์ของคุณ เราไม่ได้รับสำเนา หากคุณนำไฟล์หรือข้อความไปแชร์ต่อ การดูแลข้อมูลหลังจากนั้นเป็นความรับผิดชอบของคุณและผู้ให้บริการนั้น ๆ'
+   ]],
+   ['5. การเชื่อมต่ออินเทอร์เน็ต',['การคำนวณทำงานแบบออฟไลน์ เมื่อมีอินเทอร์เน็ต แอปจะดาวน์โหลดไฟล์ราคาโรงสีสาธารณะ (JSON) จากเซิร์ฟเวอร์ของผู้พัฒนา เป็นระยะ และเมื่อกดปุ่ม "รีเฟรช" แอปไม่ส่งข้อมูลที่คุณกรอกหรือบันทึกไปที่ใด คำขอดาวน์โหลดไม่มีคุกกี้หรือข้อมูลระบุตัวตน แต่เซิร์ฟเวอร์ที่โฮสต์ไฟล์อาจเห็นที่อยู่ IP และประเภทอุปกรณ์ของคุณตามปกติของการเชื่อมต่ออินเทอร์เน็ต แอปเก็บสำเนาไฟล์ราคาล่าสุดไว้ในเครื่องเพื่อใช้ตอนออฟไลน์']],
+   ['6. ความปลอดภัยและการสูญหายของข้อมูล',['ข้อมูลประวัติอาจสูญหายได้หากคุณล้างข้อมูลแอป ถอนการติดตั้งแอป หรืออุปกรณ์เสียหาย เราแนะนำให้ส่งออกข้อมูลสำรองเป็นระยะ และตั้งล็อกหน้าจอเครื่อง']],
+   ['7. ข้อมูลของเด็ก',['แอปไม่ได้ออกแบบมาสำหรับเด็กอายุต่ำกว่า 13 ปี และเราไม่เก็บข้อมูลส่วนบุคคลของผู้ใช้ทุกวัย']],
+   ['8. การเปลี่ยนแปลงนโยบาย',['หากเพิ่มฟีเจอร์ที่มีผลต่อข้อมูล (เช่น การบันทึกบนคลาวด์ หรือโฆษณา) เราจะปรับปรุงนโยบายนี้และแจ้งให้ทราบก่อนเริ่มใช้งาน']],
+   ['9. ติดต่อเรา',['หากมีคำถามเกี่ยวกับนโยบายนี้ ติดต่อได้ที่: '+DEV_EMAIL]]
+  ]
+ },
+ en:{
+  title:'Privacy Policy',
+  updated:'Last updated: December 1, 2026',
+  intro:'This policy explains how the "เช็กราคาข้าว คุ้มทุนชาวนา" (Rice Price Check & Break-even) app (the "App"), used to calculate rice prices and break-even points, handles your information. The App is developed by '+DEV_NAME+' ("we", "us").',
+  sections:[
+   ['1. Summary',['All calculations happen on your device. We do not collect, store on our servers, or transmit your data.']],
+   ['2. Data the App keeps on your device',[
+    'Numbers you enter to calculate, such as prices, moisture, drying cost, area and yield, are used only for on-screen results. The App does not save them automatically.',
+    'When you tap "Save", the App stores one calculation record (date, rice variety, fresh price, moisture, drying cost and the calculated result) in the App\'s local storage on your device only, up to 500 records.',
+    'The App also remembers your light/dark mode and the province/district you pick in the "Mill prices" tab on your device (it does not use your GPS location).',
+    'Mills you add yourself (name, province, district, phone and the prices you type) are stored only in the App\'s local storage on your device, and you can delete them any time with the "Delete" button.',
+    'Mill names and prices come from data bundled in the App and the developer\'s online price file (latest copy cached on your device); nothing about you is sent anywhere.',
+    'You can delete records one by one, use "Clear history" at any time, or uninstall the App / clear its data to remove everything.'
+   ]],
+   ['3. What we do not collect',[[
+    'No account or sign-in is required.',
+    'No name, email, phone number, or other identifying information.',
+    'No location, contacts, photos, microphone, or camera data.',
+    'No analytics, advertising, or trackers.',
+    'We do not sell, share, or disclose data to third parties.'
+   ]]],
+   ['4. Sharing and export',[
+    'The "Share" button opens your device\'s share sheet or copies the result text to your clipboard, only when you tap it. The text goes to the app you choose and we do not receive a copy.',
+    'The "Export CSV" button creates a file on your device and we do not receive a copy. If you share the file or text elsewhere, handling of that data is your responsibility and that of the service you use.'
+   ]],
+   ['5. Internet connection',['Calculations work offline. When online, the App periodically, and when you tap "Refresh", downloads a public mill-price file (JSON) from the developer\'s server. The App does not send anything you enter or save. The request carries no cookies or identifiers, but the hosting server may see your IP address and device type as with any internet request. The App keeps a copy of the latest price file on your device for offline use.']],
+   ['6. Security and data loss',['History may be lost if you clear the App\'s data, uninstall the App, or the device is damaged. We recommend exporting backups regularly and protecting your device with a screen lock.']],
+   ['7. Children',['The App is not designed for children under 13, and we do not collect personal information from users of any age.']],
+   ['8. Changes to this policy',['If we add features that affect your data (such as cloud saving or ads), we will update this policy and notify you before they take effect.']],
+   ['9. Contact us',['For questions about this policy, contact: '+DEV_EMAIL]]
+  ]
+ }
+};
+var lang='th';
+function render(){
+ var d=PRIVACY[lang],box=document.getElementById('content');
+ box.replaceChildren();
+ var add=function(tag,text,cls){var n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;box.appendChild(n);return n};
+ add('h2',d.title);add('p',d.updated,'muted');add('p',d.intro);
+ d.sections.forEach(function(sec){
+  add('h3',sec[0]);
+  sec[1].forEach(function(it){
+   if(Array.isArray(it)){
+    var ul=document.createElement('ul');
+    it.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+    box.appendChild(ul);
+   }else{add('p',it)}
+  });
+ });
+ document.getElementById('btnTH').classList.toggle('on',lang==='th');
+ document.getElementById('btnEN').classList.toggle('on',lang==='en');
+ document.documentElement.lang=lang;
+}
+function setLang(l){lang=l;render()}
+render();
+</script>
+</body>
+</html>
