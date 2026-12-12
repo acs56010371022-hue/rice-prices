@@ -65,6 +65,7 @@ input:focus,select:focus{outline:0;border-color:var(--primary)}
 .btn.secondary:hover{border-color:var(--primary)}
 .btn.outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
 .btn.small{padding:7px 12px;font-size:.78rem;margin:0;width:auto;border-radius:8px}
+.btn.small{color:#fff}.btn.secondary.small{color:var(--text)}.btn.outline.small{color:var(--primary)}
 .btn.danger{background:#dc2626;color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
 
@@ -513,7 +514,7 @@ details .in p{margin:6px 0}details .in ul{margin:6px 0;padding-left:19px}
 function $(id){return document.getElementById(id)}
 var STORAGE_HISTORY='riceV41History', STORAGE_THEME='riceV41Theme', STORAGE_AREA='riceV41Area';
 var lastCalculation=null;
-var DEFAULT_AREA={province:'บุรีรัมย์',district:'พุทไธสง'};
+var DEFAULT_AREA={province:'all',district:'all'};
 var area={province:DEFAULT_AREA.province,district:DEFAULT_AREA.district}; /* district 'all' = ทั้งจังหวัด; province 'all' = ทุกจังหวัด */
 var currentTab='mills';
 
